@@ -1,0 +1,7 @@
+# Cloudflare Tunnel Binary & Token
+cloudflared.exe
+tunnel-token.txt
+
+# OS & Temp
+.DS_Store
+Thumbs.db

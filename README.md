@@ -74,6 +74,22 @@ Karena aplikasi ini dibangun murni menggunakan **HTML5, Tailwind CSS via CDN, da
 2. Masuk ke **Settings** > **Pages** > pilih branch `main` dan folder `root`.
 3. Klik **Save**. Web Anda akan aktif di `https://username.github.io/PO-makanan`.
 
+### Opsi D: Deploy Langsung dari Komputer via Cloudflare Tunnel (1-Klik Bat File)
+Jika Anda ingin menjalankan toko langsung dari komputer/laptop dan langsung mendapatkan link HTTPS publik tanpa upload ke hosting:
+1. **Cara Cepat (1-Klik)**:
+   - Cukup klik ganda (double-click) file **`start-tunnel.bat`**.
+   - Server web lokal otomatis menyala di port `8080` dan Cloudflare Tunnel langsung memunculkan link publik:
+     `https://[nama-acak].trycloudflare.com`
+   - Salin link tersebut dan langsung bagikan ke WhatsApp pelanggan!
+2. **Cara Lengkap (Menu Interaktif)**:
+   - Klik ganda file **`deploy-cloudflare-tunnel.bat`** untuk memilih opsi:
+     - **Pilihan 1**: Quick Tunnel (URL gratis instan tanpa login Cloudflare).
+     - **Pilihan 2**: Named Tunnel dengan Token Cloudflare Zero Trust (domain pribadi).
+     - **Pilihan 3**: Jalankan server lokal saja (`http://localhost:8080`).
+     - **Pilihan 5**: Hentikan semua server dan tunnel.
+3. **Untuk Menghentikan Server**:
+   - Cukup klik ganda file **`stop-tunnel.bat`**.
+
 ---
 
 ## 💡 Kredensial Default Admin
