@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Dashboard | PO-Asinan</title>
+  <title>🥗 Admin Dashboard | PO-Asinan</title>
   <meta name="description" content="Panel pengelola admin PO-Asinan. Kelola menu, harga, logo toko, status buka/tutup order, foto produk, dan WhatsApp pemesanan." />
+  
+  <!-- Logo / Favicon di Title Bar Browser Tab -->
+  <link rel="icon" id="adminFaviconTag" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='25' fill='%2316a34a'/><text y='70' x='15' font-size='65'>🥗</text></svg>">
   
   <!-- Font: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1621,6 +1624,13 @@
 
       const headerDefaultIcon = document.getElementById('adminHeaderDefaultIcon');
       const headerCustomIcon = document.getElementById('adminHeaderCustomIcon');
+
+      // Update Title & Favicon di browser tab admin
+      document.title = `🥗 Admin Dashboard | ${storeName || 'PO-Asinan'}`;
+      const adminFavicon = document.getElementById('adminFaviconTag');
+      if (adminFavicon) {
+        adminFavicon.href = logoSrc || "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='25' fill='%2316a34a'/><text y='70' x='15' font-size='65'>🥗</text></svg>";
+      }
 
       if (logoSrc) {
         if (customImg) {
