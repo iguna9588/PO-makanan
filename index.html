@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PO-Asinan | Pesan Asinan Buah & Sayur Segar Online</title>
+  <meta name="description" content="Pesan asinan buah dan sayur segar PO-Asinan secara online. Bumbu kuah otentik asam pedas manis, pemesanan praktis langsung via WhatsApp!" />
+  
+  <!-- Open Graph / Meta untuk Share di WhatsApp, Instagram & Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="PO-Asinan | Sensasi Asinan Buah & Sayur Segar" />
+  <meta property="og:description" content="Pesan asinan segar buatan rumah berkualitas. Bumbu asam manis pedas otentik. Klik untuk memilih menu dan pesan langsung!" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=1200&q=80" />
+  <meta name="theme-color" content="#16a34a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+  <!-- Font Modern: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              800: '#166534',
+            },
+            accent: {
+              500: '#f97316',
+              600: '#ea580c',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Scrollbar halus */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: #f8fafc; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    .badge-pop {
+      animation: pop 0.25s ease-out;
+    }
+    @keyframes pop {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+    }
+    /* Safe-area padding untuk layar HP berponi */
+    .pb-safe {
+      padding-bottom: env(safe-area-inset-bottom, 1rem);
+    }
+  </style>
+</head>
+<body class="bg-stone-100 text-stone-800 font-sans min-h-screen flex flex-col antialiased selection:bg-brand-500 selection:text-white pb-20 lg:pb-0">
+
+  <!-- ==================== HEADER KONSUMEN ==================== -->
+  <!-- Logo PO-Asinan di Sebelah KIRI, Status Pre-Order di Sebelah KANAN -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      
+      <!-- 1. LOGO PO-ASINAN DI SEBELAH KIRI (Bisa Diubah via Upload Logo Toko di Admin) -->
+      <a href="index.html" class="flex items-center gap-2.5 group">
+        <div id="headerLogoContainer" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-brand-600 flex items-center justify-center text-white font-extrabold text-base shadow-sm group-hover:scale-105 transition-transform overflow-hidden relative flex-shrink-0">
+          <span id="headerDefaultLogo">🥗</span>
+          <img id="headerCustomLogo" src="" alt="Logo Toko" class="w-full h-full object-cover hidden" />
+        </div>
+        <div class="text-left">
+          <span id="headerStoreName" class="text-base sm:text-lg font-extrabold text-stone-900 tracking-tight block leading-tight">PO-Asinan</span>
+          <span class="text-[10px] sm:text-[11px] text-stone-500 font-medium block">Segar • Alami • Nikmat</span>
+        </div>
+      </a>
+
+      <!-- 2. STATUS PRE-ORDER DI SEBELAH KANAN (Dinamis: Buka / Tutup Order) -->
+      <div class="flex items-center gap-2">
+        <div id="headerPreOrderBadge" class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-brand-700 bg-brand-50 border border-brand-200 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full shadow-2xs">
+          <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+          <span>Pre-Order Dibuka</span>
+        </div>
+
+        <!-- Tombol Scroll Cepat ke Keranjang di Mobile -->
+        <a 
+          href="#section-checkout" 
+          onclick="scrollToCheckout()"
+          class="inline-flex lg:hidden items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-300 transition-colors">
+          <span>🛒</span>
+          <span id="headerMobileCount" class="w-4 h-4 rounded-full bg-brand-600 text-white flex items-center justify-center text-[9px] font-extrabold">0</span>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ==================== BANNER NOTIFIKASI JIKA PRE-ORDER TUTUP ==================== -->
+  <div id="storeClosedBanner" class="bg-red-600 text-white px-4 py-2.5 text-center text-xs font-bold shadow-xs hidden">
+    <span class="inline-block mr-1">⛔</span>
+    <span id="storeClosedText">Mohon maaf, saat ini Pre-Order sedang ditutup oleh pemilik toko. Belum menerima pesanan baru.</span>
+  </div>
+
+  <!-- ==================== HERO SECTION (TENGAH / CENTERED) ==================== -->
+  <section class="bg-white border-b border-stone-200 py-6 sm:py-8 px-4 sm:px-6 text-center">
+    <div class="max-w-3xl mx-auto space-y-2">
+      <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-stone-900 tracking-tight">
+        Asinan Buah & Sayur Segar
+      </h1>
+      <p class="text-stone-500 text-xs sm:text-sm max-w-xl mx-auto leading-relaxed">
+        Kombinasi buah tropis renyah dan sayuran alami berpadu kuah asam pedas manis segar. Pilih menu favorit Anda dan langsung selesaikan pesanan dengan mudah!
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN CONTENT: 2-COLUMN SPLIT LAYOUT ==================== -->
+  <!-- Kolom 1: Pilihan Menu | Kolom 2: Keranjang & Checkout -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      
+      <!-- ========================================== -->
+      <!-- KOLOM KIRI (7/12): PILIHAN MENU KATALOG    -->
+      <!-- ========================================== -->
+      <section class="lg:col-span-7 xl:col-span-7 space-y-4">
+        
+        <!-- Filter Kategori & Judul Bagian Menu -->
+        <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-stone-900">Pilihan Menu</h2>
+            <p class="text-[11px] sm:text-xs text-stone-500">Pilih menu dan tentukan porsi pesanan.</p>
+          </div>
+
+          <!-- Kategori Filter Pills (Mudah Ditap di Ponsel) -->
+          <div id="filterCategoryContainer" class="flex flex-wrap gap-1.5 text-xs font-semibold">
+            <button onclick="setFilter('all')" class="cat-pill active px-3 py-1.5 rounded-lg bg-stone-900 text-white transition-all" data-cat="all">Semua Menu</button>
+            <button onclick="setFilter('buah')" class="cat-pill px-3 py-1.5 rounded-lg bg-white border border-stone-200 text-stone-600 hover:bg-stone-50 transition-all" data-cat="buah">Asinan Buah</button>
+            <button onclick="setFilter('sayur')" class="cat-pill px-3 py-1.5 rounded-lg bg-white border border-stone-200 text-stone-600 hover:bg-stone-50 transition-all" data-cat="sayur">Asinan Sayur</button>
+          </div>
+        </div>
+
+        <!-- Grid Menu Produk Konsumen (Responsif Mobile & Desktop) -->
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Render via JavaScript -->
+        </div>
+
+      </section>
+
+      <!-- ========================================== -->
+      <!-- KOLOM KANAN (5/12): KERANJANG & CHECKOUT   -->
+      <!-- ========================================== -->
+      <aside id="section-checkout" class="lg:col-span-5 xl:col-span-5 lg:sticky lg:top-20 space-y-4">
+        
+        <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+          
+          <!-- Header Keranjang & Checkout -->
+          <div class="px-5 py-4 border-b border-stone-200 bg-stone-50/80 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">🛒</span>
+              <div>
+                <h3 class="text-sm font-bold text-stone-900">Keranjang & Checkout</h3>
+                <p id="cartSubtitle" class="text-[11px] text-stone-500">0 item dipilih</p>
+              </div>
+            </div>
+            
+            <!-- Tombol Kosongkan Otomatis / Reset Cepat 1-Klik -->
+            <button 
+              id="btnClearCart" 
+              type="button" 
+              onclick="clearCartDirectly()" 
+              title="Bersihkan seketika seluruh item di keranjang"
+              class="text-xs text-red-600 hover:text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 px-2.5 py-1 rounded-lg font-semibold flex items-center gap-1 transition-all active:scale-95 shadow-2xs hidden">
+              <span>🗑️ Kosongkan</span>
+            </button>
+          </div>
+
+          <!-- Isi Keranjang & Formulir -->
+          <div class="p-4 sm:p-5 space-y-5 max-h-[calc(100vh-140px)] overflow-y-auto">
+            
+            <!-- 1. Daftar Item Pesanan Saat Ini -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-stone-500 uppercase tracking-wider block">Rincian Item</span>
+                <!-- Badge Indikator Auto-Clear Real-Time -->
+                <div id="autoClearBadge" class="inline-flex items-center gap-1 text-[10px] text-emerald-800 bg-emerald-50 font-bold px-2 py-0.5 rounded-md border border-emerald-200 shadow-2xs">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                  <span>Auto-Clear:</span>
+                  <span id="autoClearCountdown" class="font-mono text-emerald-700">05:00</span>
+                </div>
+              </div>
+              
+              <!-- Container List Item -->
+              <div id="cartItemsList" class="space-y-2.5">
+                <!-- Di-render via JS -->
+              </div>
+
+              <!-- State Kosong Jika Belum Ada Menu Terpilih -->
+              <div id="cartEmptyState" class="py-10 text-center bg-stone-50 rounded-xl border border-dashed border-stone-200">
+                <span class="text-3xl block mb-2">🧺</span>
+                <h4 class="text-xs font-bold text-stone-700">Keranjang Masih Kosong</h4>
+                <p class="text-[11px] text-stone-400 mt-0.5 max-w-xs mx-auto">
+                  Pilih menu favorit Anda di sebelah kiri dengan menekan tombol <strong>"+ Keranjang"</strong>.
+                </p>
+              </div>
+            </div>
+
+            <!-- 2. Form Checkout Data Pengiriman (Tampil jika ada pesanan) -->
+            <div id="checkoutFormWrapper" class="border-t border-stone-200 pt-4 space-y-3 hidden">
+              <div>
+                <span class="text-xs font-bold text-stone-700 uppercase tracking-wider block">Form Data Pengiriman</span>
+                <p class="text-[11px] text-stone-400">Lengkapi data berikut untuk pembuatan struk pemesanan WhatsApp.</p>
+              </div>
+
+              <!-- Input Nama Lengkap -->
+              <div>
+                <label for="buyerName" class="block text-xs font-bold text-stone-700 mb-1">
+                  Nama Lengkap <span class="text-red-500">*</span>
+                </label>
+                <input 
+                  type="text" 
+                  id="buyerName" 
+                  autocomplete="name"
+                  placeholder="Contoh: Budi Santoso" 
+                  class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white"
+                />
+              </div>
+
+              <!-- Input No. WhatsApp Pembeli -->
+              <div>
+                <label for="buyerPhone" class="block text-xs font-bold text-stone-700 mb-1">
+                  Nomor WhatsApp Anda <span class="text-red-500">*</span>
+                </label>
+                <input 
+                  type="tel" 
+                  id="buyerPhone" 
+                  autocomplete="tel"
+                  placeholder="Contoh: 081234567890" 
+                  class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white"
+                />
+              </div>
+
+              <!-- Input Alamat Pengiriman -->
+              <div>
+                <label for="buyerAddress" class="block text-xs font-bold text-stone-700 mb-1">
+                  Alamat Lengkap Pengiriman <span class="text-red-500">*</span>
+                </label>
+                <textarea 
+                  id="buyerAddress" 
+                  rows="2" 
+                  autocomplete="street-address"
+                  placeholder="Jalan, No. rumah, RT/RW, kelurahan, patokan lokasi..." 
+                  class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white resize-none"
+                ></textarea>
+              </div>
+
+              <!-- Input Catatan Tambahan (Opsional) -->
+              <div>
+                <label for="orderNotes" class="block text-xs font-bold text-stone-700 mb-1">
+                  Catatan Tambahan <span class="text-stone-400 font-normal">(Opsional)</span>
+                </label>
+                <input 
+                  type="text" 
+                  id="orderNotes" 
+                  placeholder="Contoh: Kuah dipisah, pedas sedang, kerupuk banyak" 
+                  class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white"
+                />
+              </div>
+
+              <!-- Notifikasi Auto-Clear untuk Konsumen -->
+              <div class="p-2.5 bg-emerald-50 rounded-xl border border-emerald-200/80 text-[11px] text-emerald-800 flex items-start gap-2">
+                <span class="text-sm">💡</span>
+                <span>Keranjang otomatis dikosongkan setelah pesanan dikirim atau saat halaman web direfresh agar pesanan tidak tertinggal atau tercampur.</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Total Harga & Tombol Kirim Pesanan via WA -->
+          <div id="cartFooter" class="border-t border-stone-200 p-4 bg-stone-50/70 space-y-3 hidden">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-xs text-stone-500 block font-medium">Total Tagihan:</span>
+                <span class="text-[10px] text-stone-400">*Belum termasuk ongkos kirim</span>
+              </div>
+              <span id="cartTotalPrice" class="text-lg sm:text-xl font-extrabold text-brand-700">Rp 0</span>
+            </div>
+
+            <!-- Tombol Kirim Pesanan via WA (Dinamis: Di-disable jika Tutup Order) -->
+            <button 
+              id="btnSubmitCheckout"
+              type="button" 
+              onclick="sendOrderViaWhatsApp()" 
+              class="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-white bg-[#25D366] hover:bg-[#20ba59] active:scale-[0.98] shadow-md shadow-emerald-600/20 transition-all text-xs sm:text-sm">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.086.275.072.376-.043.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.203c.043.072.043.419-.101.824z" />
+                <path d="M12 2C6.477 2 2 6.477 2 12c0 1.891.526 3.662 1.444 5.176L2 22l4.981-1.306A9.957 9.957 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18.15c-1.603 0-3.117-.464-4.402-1.264l-.316-.197-2.966.778.792-2.894-.207-.329A8.106 8.106 0 013.85 12c0-4.494 3.656-8.15 8.15-8.15 4.495 0 8.15 3.656 8.15 8.15 0 4.495-3.655 8.15-8.15 8.15z" />
+              </svg>
+              <span id="btnSubmitText">Kirim Pesanan via WA</span>
+            </button>
+          </div>
+
+        </div>
+
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- ==================== MOBILE FLOATING STICKY CART BAR (PADA HP) ==================== -->
+  <div 
+    id="mobileBottomBar" 
+    class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-stone-200 p-3 lg:hidden shadow-xl transform translate-y-full transition-transform duration-300 pb-safe">
+    <div class="flex items-center justify-between gap-3 max-w-md mx-auto">
+      <div class="flex items-center gap-2.5">
+        <div class="relative w-9 h-9 rounded-xl bg-brand-50 border border-brand-200 text-brand-700 flex items-center justify-center font-bold">
+          🛒
+          <span id="floatingCartBadge" class="absolute -top-1.5 -right-1.5 bg-accent-500 text-white rounded-full min-w-[18px] h-[18px] flex items-center justify-center text-[10px] font-extrabold px-1">0</span>
+        </div>
+        <div>
+          <span class="text-[10px] text-stone-400 block font-medium leading-none">Total Tagihan:</span>
+          <span id="floatingCartTotal" class="text-sm font-extrabold text-brand-700">Rp 0</span>
+        </div>
+      </div>
+
+      <button 
+        type="button" 
+        onclick="scrollToCheckout()" 
+        class="px-4 py-2.5 rounded-xl font-bold text-xs text-white bg-brand-600 hover:bg-brand-700 active:scale-95 shadow-md shadow-brand-600/25 transition-all flex items-center gap-1.5">
+        <span>Checkout &rarr;</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL KONFIRMASI SUKSES PEMESANAN (AUTO-CLEAR) ==================== -->
+  <div 
+    id="orderSuccessModal" 
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/70 backdrop-blur-xs hidden">
+    <div class="bg-white rounded-3xl p-6 sm:p-7 max-w-sm w-full text-center space-y-4 shadow-2xl border border-stone-200">
+      <div class="w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-200 mx-auto flex items-center justify-center text-3xl shadow-2xs">
+        ✅
+      </div>
+      <div>
+        <h3 class="text-lg font-extrabold text-stone-900 tracking-tight">Pesanan Diteruskan ke WhatsApp!</h3>
+        <div class="mt-2 inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 border border-emerald-200 rounded-xl text-xs font-mono font-bold text-emerald-800">
+          <span>Kode:</span>
+          <span id="successOrderCodeBadge">#ORD-123456</span>
+        </div>
+        <p class="text-xs text-stone-500 mt-2 leading-relaxed">
+          Pesanan telah dicatat oleh sistem toko dan keranjang Anda telah <strong class="text-emerald-700">otomatis dikosongkan</strong>.
+        </p>
+      </div>
+      <div class="pt-2">
+        <button 
+          type="button" 
+          onclick="closeOrderSuccessModal()" 
+          class="w-full py-3 px-4 rounded-xl font-bold text-xs text-white bg-stone-900 hover:bg-stone-800 transition-all shadow-sm">
+          Pesan Menu Baru Lagi &rarr;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFIKASI ==================== -->
+  <div 
+    id="toastBox" 
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 bg-stone-900 text-white px-4 py-2.5 rounded-xl shadow-xl transition-all duration-300 opacity-0 pointer-events-none transform translate-y-2 text-xs font-semibold">
+    <span class="w-2 h-2 rounded-full bg-brand-500"></span>
+    <span id="toastMsg">Notifikasi</span>
+  </div>
+
+  <!-- ==================== FOOTER KONSUMEN ==================== -->
+  <footer class="bg-white border-t border-stone-200 py-6 mt-12 text-xs text-stone-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+      <div class="flex items-center gap-2">
+        <div id="footerLogoContainer" class="w-6 h-6 rounded-lg bg-brand-600 flex items-center justify-center text-white text-xs overflow-hidden flex-shrink-0">
+          <span id="footerDefaultLogo">🥗</span>
+          <img id="footerCustomLogo" src="" alt="Logo" class="w-full h-full object-cover hidden" />
+        </div>
+        <div>
+          <strong id="footerStoreName" class="text-stone-800">PO-Asinan</strong> — Nikmat, Segar & Higienis.
+        </div>
+      </div>
+      <div>
+        <!-- Link terkunci menuju Halaman Login Admin / Owner -->
+        <a href="admin.html" class="inline-flex items-center gap-1.5 text-stone-400 hover:text-stone-700 hover:underline">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span>Login Khusus Pemilik Toko (Owner) &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT KONSUMEN ==================== -->
+  <script>
+    // -------------------------------------------------------------
+    // DATA DEFAULT BAWAAN
+    // -------------------------------------------------------------
+    const DEFAULT_PHONE = '6281234567890';
+    const DEFAULT_STORE_NAME = 'PO-Asinan';
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 'asinan-buah',
+        name: 'Asinan Buah Spesial',
+        category: 'buah',
+        costPrice: 14000,
+        price: 25000,
+        image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80',
+        description: 'Paduan buah mangga muda, kedondong, salak, bengkoang, nanas berpadu kuah asam pedas manis segar.'
+      },
+      {
+        id: 'asinan-sayur',
+        name: 'Asinan Sayur Betawi',
+        category: 'sayur',
+        costPrice: 13000,
+        price: 25000,
+        image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80',
+        description: 'Tauge, kol, sawi asin, selada, tahu lembut dengan taburan kacang tanah dan kerupuk mie renyah.'
+      },
+      {
+        id: 'asinan-campur',
+        name: 'Asinan Campur Segar',
+        category: 'buah',
+        costPrice: 16000,
+        price: 30000,
+        image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80',
+        description: 'Kombinasi lengkap buah tropis dan sayuran segar dengan kuah racikan khas istimewa.'
+      },
+      {
+        id: 'asinan-rambutan',
+        name: 'Asinan Rambutan Kiamboy',
+        category: 'buah',
+        costPrice: 15000,
+        price: 28000,
+        image: 'https://images.unsplash.com/photo-1550258987-190a2d41a8ba?auto=format&fit=crop&w=600&q=80',
+        description: 'Daging buah rambutan manis berpadu gurih asamnya kiamboy dan perasan jeruk sonkit.'
+      }
+    ];
+
+    // -------------------------------------------------------------
+    // STATE KONSUMEN & PENCEGAHAN SALAH PILIH (AUTO-CLEAR SYSTEM)
+    // -------------------------------------------------------------
+    let products = [];
+    let ownerPhoneNumber = DEFAULT_PHONE;
+    let storeName = DEFAULT_STORE_NAME;
+    let storeLogo = '';
+    let orderStatus = 'open'; // 'open' | 'closed'
+    let closedMessage = '';
+    let cart = {}; // { [productId]: quantity }
+    let activeFilter = 'all';
+
+    function loadData() {
+      try {
+        const savedProducts = localStorage.getItem('po_asinan_products_v2');
+        products = savedProducts ? JSON.parse(savedProducts) : [...DEFAULT_PRODUCTS];
+
+        const savedPhone = localStorage.getItem('po_asinan_phone_v2');
+        ownerPhoneNumber = savedPhone || DEFAULT_PHONE;
+
+        const savedStore = localStorage.getItem('po_asinan_store_v2');
+        storeName = savedStore || DEFAULT_STORE_NAME;
+
+        const savedLogo = localStorage.getItem('po_asinan_store_logo');
+        storeLogo = savedLogo || '';
+
+        const savedStatus = localStorage.getItem('po_asinan_order_status');
+        orderStatus = savedStatus === 'closed' ? 'closed' : 'open';
+
+        const savedMsg = localStorage.getItem('po_asinan_closed_msg');
+        closedMessage = savedMsg || '';
+
+        // KOSONGKAN OTOMATIS SAAT REFRESH / BUKA WEB:
+        // Setiap kali web direfresh atau dibuka kembali, rincian keranjang selalu kosong otomatis
+        // agar pesanan baru tidak tercampur dengan pesanan lama atau pembeli lain.
+        cart = {};
+        try {
+          localStorage.removeItem('po_asinan_cart_v2');
+          localStorage.removeItem('po_asinan_cart_time');
+        } catch (e) {}
+      } catch (e) {
+        console.warn('Storage read error:', e);
+        products = [...DEFAULT_PRODUCTS];
+      }
+    }
+
+    function saveCart() {
+      // Keranjang hanya disimpan sementara di sesi aktif halaman (in-memory)
+      // Tidak disimpan ke localStorage agar saat konsumen merefresh web, keranjang langsung kosong otomatis.
+      resetAutoClearTimer();
+    }
+
+    function formatRupiah(num) {
+      return new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0
+      }).format(num);
+    }
+
+    // -------------------------------------------------------------
+    // FUNGSI AUTO-CLEAR PESANAN & FORMULIR DENGAN HITUNG MUNDUR (TIMER)
+    // -------------------------------------------------------------
+    let autoClearTimer = null;
+    let autoClearRemainingSeconds = 300; // 5 menit
+
+    function resetAutoClearTimer() {
+      clearInterval(autoClearTimer);
+      autoClearRemainingSeconds = 300;
+      updateTimerDisplay();
+
+      const { count } = getCartData();
+      if (count <= 0) return;
+
+      autoClearTimer = setInterval(() => {
+        autoClearRemainingSeconds--;
+        updateTimerDisplay();
+
+        if (autoClearRemainingSeconds <= 0) {
+          clearInterval(autoClearTimer);
+          autoClearCartAndForm(false);
+          showToast('Keranjang otomatis dikosongkan agar pesanan pembeli baru tidak keliru.');
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const timerBadge = document.getElementById('autoClearBadge');
+      const timerText = document.getElementById('autoClearCountdown');
+      const { count } = getCartData();
+
+      if (!timerBadge) return;
+      if (count > 0) {
+        const mins = Math.floor(autoClearRemainingSeconds / 60);
+        const secs = autoClearRemainingSeconds % 60;
+        const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        if (timerText) timerText.textContent = formatted;
+        timerBadge.classList.remove('hidden');
+      } else {
+        timerBadge.classList.add('hidden');
+      }
+    }
+
+    function autoClearCartAndForm(showSuccessPopup = false, orderId = null) {
+      clearInterval(autoClearTimer);
+      autoClearRemainingSeconds = 300;
+
+      // 1. Kosongkan keranjang di memori & storage
+      cart = {};
+      try {
+        localStorage.removeItem('po_asinan_cart_v2');
+        localStorage.removeItem('po_asinan_cart_time');
+      } catch (e) {}
+
+      // 2. Kosongkan formulir input pengiriman pembeli
+      const nameInput = document.getElementById('buyerName');
+      const phoneInput = document.getElementById('buyerPhone');
+      const addressInput = document.getElementById('buyerAddress');
+      const notesInput = document.getElementById('orderNotes');
+
+      if (nameInput) nameInput.value = '';
+      if (phoneInput) phoneInput.value = '';
+      if (addressInput) addressInput.value = '';
+      if (notesInput) notesInput.value = '';
+
+      // 3. Perbarui tampilan UI keranjang
+      updateCartUI();
+      updateTimerDisplay();
+
+      // 4. Feedback ke konsumen
+      if (showSuccessPopup) {
+        const badge = document.getElementById('successOrderCodeBadge');
+        if (badge) badge.textContent = '#' + (orderId || 'ORD-PO');
+        openOrderSuccessModal();
+      } else {
+        showToast('Keranjang telah berhasil dikosongkan.');
+      }
+    }
+
+    function clearCartDirectly() {
+      autoClearCartAndForm(false);
+    }
+
+    function openOrderSuccessModal() {
+      const modal = document.getElementById('orderSuccessModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeOrderSuccessModal() {
+      const modal = document.getElementById('orderSuccessModal');
+      if (modal) modal.classList.add('hidden');
+      const catalogEl = document.getElementById('productGrid');
+      if (catalogEl) catalogEl.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // -------------------------------------------------------------
+    // UPDATE STATUS BUKA / TUTUP ORDER DI TAMPILAN KONSUMEN
+    // -------------------------------------------------------------
+    function updateOrderStatusDisplay() {
+      const badge = document.getElementById('headerPreOrderBadge');
+      const closedBanner = document.getElementById('storeClosedBanner');
+      const closedText = document.getElementById('storeClosedText');
+      const submitBtn = document.getElementById('btnSubmitCheckout');
+      const submitText = document.getElementById('btnSubmitText');
+
+      if (orderStatus === 'closed') {
+        if (badge) {
+          badge.className = 'inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-red-700 bg-red-50 border border-red-200 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full shadow-2xs';
+          badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-red-500"></span><span>⛔ Pre-Order Ditutup</span>';
+        }
+        if (closedBanner) {
+          closedBanner.classList.remove('hidden');
+          if (closedText) {
+            closedText.textContent = closedMessage || 'Mohon maaf, saat ini Pre-Order sedang ditutup oleh pemilik toko. Belum menerima pesanan baru.';
+          }
+        }
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.className = 'w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-white bg-stone-400 cursor-not-allowed shadow-none text-xs sm:text-sm';
+        }
+        if (submitText) {
+          submitText.textContent = '⛔ Pre-Order Sedang Ditutup';
+        }
+      } else {
+        if (badge) {
+          badge.className = 'inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-brand-700 bg-brand-50 border border-brand-200 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full shadow-2xs';
+          badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span><span>Pre-Order Dibuka</span>';
+        }
+        if (closedBanner) {
+          closedBanner.classList.add('hidden');
+        }
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.className = 'w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-white bg-[#25D366] hover:bg-[#20ba59] active:scale-[0.98] shadow-md shadow-emerald-600/20 transition-all text-xs sm:text-sm';
+        }
+        if (submitText) {
+          submitText.textContent = 'Kirim Pesanan via WA';
+        }
+      }
+    }
+
+    // -------------------------------------------------------------
+    // RENDER KATALOG MENU PILIHAN (KOLOM KIRI)
+    // -------------------------------------------------------------
+    function renderCatalog() {
+      const grid = document.getElementById('productGrid');
+      if (!grid) return;
+
+      const filtered = activeFilter === 'all'
+        ? products
+        : products.filter(p => p.category === activeFilter);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-12 text-center bg-white rounded-2xl border border-stone-200">
+            <span class="text-3xl block mb-2">🍽️</span>
+            <p class="text-sm font-bold text-stone-700">Belum ada menu di kategori ini.</p>
+            <p class="text-xs text-stone-400 mt-1">Silakan pilih kategori lainnya.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <article id="menu-card-${item.id}" class="bg-white rounded-2xl border border-stone-200 shadow-xs hover:border-stone-300 transition-all flex flex-col overflow-hidden">
+          <div class="h-44 sm:h-48 bg-stone-100 overflow-hidden relative">
+            <img 
+              src="${item.image}" 
+              alt="${item.name}" 
+              loading="lazy"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+              onerror="this.src='https://placehold.co/600x400/f1f5f9/16a34a?text=${encodeURIComponent(item.name)}'"
+            />
+            <span class="absolute top-2.5 left-2.5 bg-white/95 backdrop-blur-xs text-[10px] font-bold text-stone-700 px-2 py-0.5 rounded-md shadow-2xs capitalize">
+              ${item.category === 'buah' ? '🥭 Asinan Buah' : '🥬 Asinan Sayur'}
+            </span>
+          </div>
+
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-bold text-sm sm:text-base text-stone-900 line-clamp-1">${item.name}</h3>
+              <p class="text-xs text-stone-500 line-clamp-2 mt-1 leading-relaxed">${item.description || 'Porsi asinan segar higienis.'}</p>
+            </div>
+
+            <div class="pt-3 mt-3 border-t border-stone-100 flex items-center justify-between gap-2">
+              <div>
+                <span class="text-[10px] text-stone-400 block font-medium">Harga</span>
+                <span class="text-sm sm:text-base font-extrabold text-stone-900">${formatRupiah(item.price)}</span>
+              </div>
+              <button 
+                type="button" 
+                onclick="addToCart('${item.id}')" 
+                ${orderStatus === 'closed' ? 'disabled' : ''}
+                class="inline-flex items-center gap-1 ${orderStatus === 'closed' ? 'bg-stone-300 text-stone-500 cursor-not-allowed' : 'bg-brand-600 hover:bg-brand-700 active:scale-95 text-white'} text-xs font-bold px-3 py-2 rounded-xl transition-all min-h-[38px]">
+                <span>${orderStatus === 'closed' ? 'Tutup' : '+ Keranjang'}</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function setFilter(cat) {
+      activeFilter = cat;
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        if (btn.getAttribute('data-cat') === cat) {
+          btn.className = 'cat-pill active px-3 py-1.5 rounded-lg bg-stone-900 text-white transition-all';
+        } else {
+          btn.className = 'cat-pill px-3 py-1.5 rounded-lg bg-white border border-stone-200 text-stone-600 hover:bg-stone-50 transition-all';
+        }
+      });
+      renderCatalog();
+    }
+
+    // -------------------------------------------------------------
+    // FUNGSI KERANJANG BELANJA & CHECKOUT (KOLOM KANAN)
+    // -------------------------------------------------------------
+    function addToCart(id) {
+      if (orderStatus === 'closed') {
+        alert('Mohon maaf, Pre-Order saat ini sedang ditutup oleh pemilik toko.');
+        return;
+      }
+
+      const prod = products.find(p => p.id === id);
+      if (!prod) return;
+
+      cart[id] = (cart[id] || 0) + 1;
+      saveCart();
+      updateCartUI();
+      showToast(`+1 ${prod.name}`);
+    }
+
+    function modifyQty(id, delta) {
+      if (!cart[id]) return;
+      const next = cart[id] + delta;
+      if (next <= 0) {
+        delete cart[id];
+      } else {
+        cart[id] = next;
+      }
+      saveCart();
+      updateCartUI();
+    }
+
+    function clearCart() {
+      confirmClearCart();
+    }
+
+    function getCartData() {
+      let count = 0;
+      let total = 0;
+      const items = [];
+
+      for (const [id, qty] of Object.entries(cart)) {
+        const prod = products.find(p => p.id === id);
+        if (prod && qty > 0) {
+          const subtotal = prod.price * qty;
+          count += qty;
+          total += subtotal;
+          items.push({ ...prod, quantity: qty, subtotal });
+        }
+      }
+      return { count, total, items };
+    }
+
+    function updateCartUI() {
+      const { count, total, items } = getCartData();
+
+      // Mobile Header Badge
+      const headerMobileCount = document.getElementById('headerMobileCount');
+      if (headerMobileCount) headerMobileCount.textContent = count;
+
+      // Subtitle
+      const sub = document.getElementById('cartSubtitle');
+      if (sub) sub.textContent = `${count} item dipilih`;
+
+      // Total Harga
+      const totalEl = document.getElementById('cartTotalPrice');
+      if (totalEl) totalEl.textContent = formatRupiah(total);
+
+      // Mobile Bottom Floating Bar Update
+      const mobileBar = document.getElementById('mobileBottomBar');
+      const floatingBadge = document.getElementById('floatingCartBadge');
+      const floatingTotal = document.getElementById('floatingCartTotal');
+
+      if (floatingBadge) floatingBadge.textContent = count;
+      if (floatingTotal) floatingTotal.textContent = formatRupiah(total);
+
+      if (mobileBar) {
+        if (count > 0 && orderStatus === 'open') {
+          mobileBar.classList.remove('translate-y-full');
+        } else {
+          mobileBar.classList.add('translate-y-full');
+        }
+      }
+
+      // Panel List Items & Form State
+      const listEl = document.getElementById('cartItemsList');
+      const emptyEl = document.getElementById('cartEmptyState');
+      const formEl = document.getElementById('checkoutFormWrapper');
+      const footerEl = document.getElementById('cartFooter');
+      const clearBtn = document.getElementById('btnClearCart');
+
+      if (items.length === 0) {
+        if (listEl) listEl.innerHTML = '';
+        if (emptyEl) emptyEl.classList.remove('hidden');
+        if (formEl) formEl.classList.add('hidden');
+        if (footerEl) footerEl.classList.add('hidden');
+        if (clearBtn) clearBtn.classList.add('hidden');
+      } else {
+        if (emptyEl) emptyEl.classList.add('hidden');
+        if (formEl) formEl.classList.remove('hidden');
+        if (footerEl) footerEl.classList.remove('hidden');
+        if (clearBtn) clearBtn.classList.remove('hidden');
+
+        if (listEl) {
+          listEl.innerHTML = items.map(item => `
+            <div class="bg-stone-50 border border-stone-200 rounded-xl p-2.5 flex items-center justify-between gap-2.5">
+              <img 
+                src="${item.image}" 
+                alt="${item.name}" 
+                class="w-12 h-12 rounded-lg object-cover bg-stone-200 flex-shrink-0"
+                onerror="this.src='https://placehold.co/80x80/f1f5f9/16a34a?text=Item'"
+              />
+              <div class="flex-1 min-w-0">
+                <h5 class="text-xs font-bold text-stone-900 truncate">${item.name}</h5>
+                <p class="text-[11px] text-stone-500">${formatRupiah(item.price)}</p>
+                <p class="text-xs font-extrabold text-brand-700">${formatRupiah(item.subtotal)}</p>
+              </div>
+
+              <!-- Kontrol Jumlah +/- (Tombol Ramah Sentuhan) -->
+              <div class="flex items-center gap-1 bg-white border border-stone-200 rounded-lg p-0.5 shadow-2xs">
+                <button type="button" onclick="modifyQty('${item.id}', -1)" class="w-7 h-7 rounded flex items-center justify-center font-bold text-stone-600 hover:bg-stone-100 active:scale-90 transition-transform">-</button>
+                <span class="w-6 text-center text-xs font-bold">${item.quantity}</span>
+                <button type="button" onclick="modifyQty('${item.id}', 1)" class="w-7 h-7 rounded flex items-center justify-center font-bold text-stone-600 hover:bg-stone-100 active:scale-90 transition-transform">+</button>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+    }
+
+    // Smooth Scroll ke Checkout untuk Pengguna Ponsel
+    function scrollToCheckout() {
+      const section = document.getElementById('section-checkout');
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => {
+          const nameInput = document.getElementById('buyerName');
+          if (nameInput) nameInput.focus();
+        }, 500);
+      }
+    }
+
+    // -------------------------------------------------------------
+    // INTEGRASI PESAN WHATSAPP DENGAN AUTO-CLEAR SYSTEM
+    // -------------------------------------------------------------
+    function sendOrderViaWhatsApp() {
+      if (orderStatus === 'closed') {
+        alert('Mohon maaf, saat ini Pre-Order sedang ditutup oleh pemilik toko.');
+        return;
+      }
+
+      const { items, total } = getCartData();
+      if (items.length === 0) {
+        alert('Keranjang belanja Anda masih kosong.');
+        return;
+      }
+
+      const nameInput = document.getElementById('buyerName');
+      const phoneInput = document.getElementById('buyerPhone');
+      const addressInput = document.getElementById('buyerAddress');
+      const notesInput = document.getElementById('orderNotes');
+
+      const name = (nameInput?.value || '').trim();
+      const phone = (phoneInput?.value || '').trim();
+      const address = (addressInput?.value || '').trim();
+      const notes = (notesInput?.value || '').trim();
+
+      if (!name) {
+        alert('Mohon isi Nama Lengkap Anda.');
+        nameInput?.focus();
+        return;
+      }
+      if (!phone) {
+        alert('Mohon isi Nomor WhatsApp Anda.');
+        phoneInput?.focus();
+        return;
+      }
+      if (!address) {
+        alert('Mohon isi Alamat Lengkap Pengiriman.');
+        addressInput?.focus();
+        return;
+      }
+
+      // 1. Buat Kode Unik Pesanan & Tanggal
+      const orderId = 'ORD-' + Math.floor(100000 + Math.random() * 900000);
+      const orderDateStr = new Date().toLocaleString('id-ID', {
+        dateStyle: 'medium',
+        timeStyle: 'short'
+      });
+
+      // Format baris rincian item sesuai PRD 5.4: [Jumlah]x [Nama Item] - [Subtotal]
+      const orderLines = items.map(i => `${i.quantity}x ${i.name} - ${formatRupiah(i.subtotal)}`).join('\n');
+
+      // Format teks struk sesuai spesifikasi PRD + Kode Pesanan
+      const receipt = 
+`Halo ${storeName}, saya ingin memesan:
+[Kode Pesanan: #${orderId}]
+
+${orderLines}
+
+Total Pesanan: ${formatRupiah(total)}
+
+Data Pengiriman:
+Nama: ${name}
+No. WA: ${phone}
+Alamat: ${address}
+Catatan: ${notes || '-'}`;
+
+      // 2. PENCATATAN PESANAN KONSUMEN OTOMATIS KE DATABASE ADMIN
+      const newOrderRecord = {
+        id: orderId,
+        customerName: name,
+        customerPhone: phone,
+        customerAddress: address,
+        notes: notes || '-',
+        items: items.map(i => ({
+          name: i.name,
+          quantity: i.quantity,
+          price: i.price,
+          subtotal: i.subtotal
+        })),
+        totalPrice: total,
+        createdAt: new Date().toISOString(),
+        dateDisplay: orderDateStr,
+        status: 'pending' // 'pending' | 'processing' | 'completed' | 'cancelled'
+      };
+
+      try {
+        const savedOrders = JSON.parse(localStorage.getItem('po_asinan_orders') || '[]');
+        savedOrders.unshift(newOrderRecord);
+        localStorage.setItem('po_asinan_orders', JSON.stringify(savedOrders));
+      } catch (err) {
+        console.warn('Gagal mencatat pesanan:', err);
+      }
+
+      const encoded = encodeURIComponent(receipt);
+      let targetPhone = ownerPhoneNumber.replace(/\D/g, '');
+      if (targetPhone.startsWith('0')) targetPhone = '62' + targetPhone.slice(1);
+      if (targetPhone.startsWith('8')) targetPhone = '62' + targetPhone;
+
+      const waUrl = `https://wa.me/${targetPhone || DEFAULT_PHONE}?text=${encoded}`;
+      
+      // 3. Eksekusi URL WhatsApp
+      const waWindow = window.open(waUrl, '_blank');
+      if (!waWindow || waWindow.closed || typeof waWindow.closed === 'undefined') {
+        // Fallback jika popup diblokir oleh browser / HP
+        window.location.href = waUrl;
+      }
+
+      // 4. KOSONGKAN OTOMATIS: Begitu pesanan dikirim, seluruh isi keranjang dan formulir langsung kosong seketika!
+      autoClearCartAndForm(true, orderId);
+    }
+
+    // Toast
+    let toastTimer;
+    function showToast(text) {
+      const box = document.getElementById('toastBox');
+      const msg = document.getElementById('toastMsg');
+      if (!box || !msg) return;
+
+      msg.textContent = text;
+      box.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+      box.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.remove('opacity-100', 'translate-y-0');
+        box.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+      }, 2300);
+    }
+
+    // Sinkronisasi otomatis saat ada perubahan di tab Admin
+    window.addEventListener('storage', (e) => {
+      loadData();
+      renderCatalog();
+      updateCartUI();
+      updateStoreDisplay();
+      updateOrderStatusDisplay();
+    });
+
+    function checkUrlHighlight() {
+      try {
+        const urlParams = new URLSearchParams(window.location.search);
+        const menuParam = urlParams.get('menu');
+        if (menuParam) {
+          setTimeout(() => {
+            const itemEl = document.getElementById(`menu-card-${menuParam}`);
+            if (itemEl) {
+              itemEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              itemEl.classList.add('ring-4', 'ring-brand-500', 'ring-offset-2', 'transition-all');
+              setTimeout(() => {
+                itemEl.classList.remove('ring-4', 'ring-brand-500', 'ring-offset-2');
+              }, 3000);
+            }
+          }, 400);
+        }
+      } catch (e) {}
+    }
+
+    function updateStoreDisplay() {
+      const headerTitle = document.getElementById('headerStoreName');
+      const footerTitle = document.getElementById('footerStoreName');
+
+      if (headerTitle) headerTitle.textContent = storeName;
+      if (footerTitle) footerTitle.textContent = storeName;
+
+      // Update logo toko (Custom image dari Admin atau Default emoji 🥗)
+      const headerDefault = document.getElementById('headerDefaultLogo');
+      const headerCustom = document.getElementById('headerCustomLogo');
+      const footerDefault = document.getElementById('footerDefaultLogo');
+      const footerCustom = document.getElementById('footerCustomLogo');
+
+      if (storeLogo) {
+        if (headerCustom) {
+          headerCustom.src = storeLogo;
+          headerCustom.classList.remove('hidden');
+        }
+        if (headerDefault) headerDefault.classList.add('hidden');
+
+        if (footerCustom) {
+          footerCustom.src = storeLogo;
+          footerCustom.classList.remove('hidden');
+        }
+        if (footerDefault) footerDefault.classList.add('hidden');
+      } else {
+        if (headerCustom) {
+          headerCustom.src = '';
+          headerCustom.classList.add('hidden');
+        }
+        if (headerDefault) headerDefault.classList.remove('hidden');
+
+        if (footerCustom) {
+          footerCustom.src = '';
+          footerCustom.classList.add('hidden');
+        }
+        if (footerDefault) footerDefault.classList.remove('hidden');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadData();
+      renderCatalog();
+      updateCartUI();
+      updateStoreDisplay();
+      updateOrderStatusDisplay();
+      resetAutoClearTimer();
+      checkUrlHighlight();
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeOrderSuccessModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
