@@ -4,8 +4,8 @@
   "description": "Aplikasi Web Pemesanan Makanan PO-Asinan",
   "scripts": {
     "start": "node server.js",
-    "deploy": "wrangler pages deploy . --project-name=po-makanan",
-    "deploy:pages": "wrangler pages deploy . --project-name=po-makanan",
+    "deploy": "wrangler pages deploy . --project-name=po-asinan",
+    "deploy:pages": "wrangler pages deploy . --project-name=po-asinan",
     "cf:login": "wrangler login",
     "cf:whoami": "wrangler whoami"
   },

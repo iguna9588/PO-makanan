@@ -81,10 +81,10 @@ Sangat direkomendasikan agar website selalu aktif di internet tanpa perlu komput
    - Klik ganda file **`deploy-cloudflare-pages.bat`**.
    - Pilih menu **[1] Deploy ke Cloudflare Pages**.
    - Jika belum login, browser otomatis terbuka untuk klik "Allow/Authorize".
-   - Website langsung online di: `https://po-makanan.pages.dev`
+   - Website langsung online di: `https://po-asinan.pages.dev`
 2. **Cara via Terminal (Wrangler CLI)**:
    ```bash
-   npx wrangler pages deploy . --project-name=po-makanan
+   npx wrangler pages deploy . --project-name=po-asinan
    ```
 
 ### Opsi E: Deploy Langsung dari Komputer via Cloudflare Tunnel (1-Klik Bat File)

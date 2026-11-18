@@ -1,6 +1,7 @@
 # Cloudflare Tunnel Binary & Token
 cloudflared.exe
 tunnel-token.txt
+.wrangler
 
 # OS & Temp
 .DS_Store

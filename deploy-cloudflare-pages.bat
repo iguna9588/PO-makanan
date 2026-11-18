@@ -5,7 +5,7 @@ cd /d "%~dp0"
 color 0B
 
 :: Konfigurasi default
-set PROJECT_NAME=po-makanan
+set PROJECT_NAME=po-asinan
 set BRANCH=main
 
 :MENU
