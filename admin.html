@@ -16,6 +16,8 @@
   
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- QRCode.js via CDN untuk Generate QRIS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -519,6 +521,126 @@
           </div>
 
         </form>
+
+        <!-- CARD PENGATURAN PEMBAYARAN QRIS & REKENING -->
+        <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-stone-200 flex-wrap gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">💳</span>
+              <div>
+                <h3 class="text-sm font-bold text-stone-900">Pengaturan Pembayaran QRIS</h3>
+                <p class="text-xs text-stone-500">QR Code QRIS otomatis disertakan pada struk pesanan yang disalin.</p>
+              </div>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="adminQrisEnabled" class="sr-only peer" checked onchange="toggleQrisEnabled(this.checked)">
+              <div class="w-11 h-6 bg-stone-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-stone-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+            </label>
+          </div>
+
+          <form onsubmit="handleSaveQrisConfig(event)" class="space-y-4" id="qrisForm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="qrisMerchantName" class="block text-xs font-bold text-stone-700 mb-1">
+                  Nama Merchant / Usaha QRIS *
+                </label>
+                <input 
+                  type="text" 
+                  id="qrisMerchantName" 
+                  placeholder="Contoh: PO-Asinan" 
+                  required
+                  oninput="updateLiveQrisPreview()"
+                  class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white"
+                />
+              </div>
+
+              <div>
+                <label for="qrisBankInfo" class="block text-xs font-bold text-stone-700 mb-1">
+                  Info Rekening Bank / E-Wallet Alternatif
+                </label>
+                <input 
+                  type="text" 
+                  id="qrisBankInfo" 
+                  placeholder="Contoh: BCA 1234567890 a/n PO-Asinan" 
+                  class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white"
+                />
+              </div>
+            </div>
+
+            <!-- Generate QR Code Data atau Upload Foto QRIS -->
+            <div class="p-4 bg-stone-50 rounded-xl border border-stone-200 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-stone-700 block">Data QRIS untuk Generate QR Code</span>
+                <span class="text-[10px] text-brand-700 bg-brand-50 px-2 py-0.5 rounded-full font-bold">Live Generate QR</span>
+              </div>
+
+              <div>
+                <label for="qrisDataInput" class="block text-[11px] font-medium text-stone-600 mb-1">
+                  String Payload QRIS / Link Pembayaran / No. HP E-Wallet
+                </label>
+                <textarea 
+                  id="qrisDataInput" 
+                  rows="2" 
+                  placeholder="Masukkan kode string QRIS statis atau URL pembayaran toko..."
+                  oninput="updateLiveQrisPreview()"
+                  class="w-full px-3 py-2 text-xs font-mono rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white"
+                ></textarea>
+                <span class="text-[10px] text-stone-400 block mt-1">Sistem otomatis me-render teks di atas menjadi visual QR Code QRIS resmi yang siap di-scan pembeli.</span>
+              </div>
+
+              <!-- Upload Foto Gambar QRIS Asli (Opsional) -->
+              <div class="pt-2 border-t border-stone-200">
+                <label class="block text-[11px] font-bold text-stone-700 mb-1">
+                  Atau Upload File Foto Barcode QRIS Resmi Toko (Opsional)
+                </label>
+                <div class="flex items-center gap-3">
+                  <input 
+                    type="file" 
+                    id="qrisImageFileInput" 
+                    accept="image/*" 
+                    onchange="handleQrisImageUpload(event)"
+                    class="block w-full text-xs text-stone-500 file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-stone-200 file:text-stone-700 hover:file:bg-stone-300 cursor-pointer"
+                  />
+                  <button 
+                    type="button" 
+                    id="btnRemoveQrisImg" 
+                    onclick="removeUploadedQrisImg()" 
+                    class="text-xs text-red-600 font-bold hover:underline whitespace-nowrap hidden">
+                    Hapus Foto
+                  </button>
+                </div>
+              </div>
+
+              <!-- Box Pratinjau Live QR Code -->
+              <div class="pt-3 border-t border-stone-200 flex flex-col sm:flex-row items-center gap-4">
+                <div class="bg-white p-3 rounded-2xl border border-stone-200 shadow-xs flex flex-col items-center flex-shrink-0">
+                  <div id="qrisLivePreviewContainer" class="w-36 h-36 flex items-center justify-center bg-stone-50 rounded-xl overflow-hidden border border-stone-100">
+                    <!-- Live QR code will be generated here -->
+                  </div>
+                  <span class="text-[10px] font-bold text-stone-600 mt-2">Preview Bentuk QRIS</span>
+                </div>
+                <div class="space-y-1.5 text-xs text-stone-600 text-center sm:text-left">
+                  <p class="font-bold text-stone-800">Bentuk QRIS ini yang akan digenerate dan disertakan pada struk.</p>
+                  <p class="text-[11px] text-stone-500 leading-relaxed">Pembeli dapat men-scan QRIS menggunakan seluruh aplikasi perbankan (BCA, Mandiri, BRI, BNI) serta e-wallet (GoPay, OVO, Dana, ShopeePay, LinkAja).</p>
+                  <div class="pt-1">
+                    <button type="button" onclick="loadSampleQris()" class="text-[11px] font-bold text-brand-700 hover:underline">
+                      ⚡ Gunakan Contoh Format QRIS Bawaan
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="flex justify-end pt-2">
+              <button 
+                type="submit" 
+                class="px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 active:scale-95 transition-all shadow-xs flex items-center gap-1.5">
+                <span>💾 Simpan Pengaturan QRIS</span>
+              </button>
+            </div>
+          </form>
+        </div>
 
         <!-- FITUR GANTI KATA SANDI OWNER -->
         <div class="pt-3 border-t border-stone-100">
@@ -1099,6 +1221,127 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL: STRUK PESANAN & QRIS GENERATOR ==================== -->
+  <div 
+    id="receiptModal" 
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-950/70 backdrop-blur-xs hidden">
+    
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md max-h-[92vh] flex flex-col overflow-hidden border border-stone-200 animate-in fade-in zoom-in-95 duration-150">
+      
+      <!-- Modal Header -->
+      <div class="px-5 py-4 border-b border-stone-200 bg-stone-50 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">🧾</span>
+          <div>
+            <h3 class="text-sm font-bold text-stone-900">Struk Pesanan & QRIS</h3>
+            <p id="receiptModalOrderId" class="text-[11px] font-mono font-bold text-brand-700">#ORD-XXXXXX</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeReceiptModal()" class="text-stone-400 hover:text-stone-700 p-1.5 rounded-lg hover:bg-stone-200 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body (Scrollable) -->
+      <div class="p-5 overflow-y-auto space-y-4">
+        
+        <!-- Kartu Visual Struk -->
+        <div class="bg-stone-50 rounded-2xl p-4 border border-stone-200 space-y-3 font-sans text-xs">
+          <div class="text-center pb-2 border-b border-dashed border-stone-300">
+            <h4 id="receiptStoreTitle" class="text-base font-extrabold text-stone-900">PO-Asinan</h4>
+            <p id="receiptDateDisplay" class="text-[11px] text-stone-500">18 Nov 2026, 14:00</p>
+          </div>
+
+          <!-- Info Pembeli -->
+          <div class="space-y-1 text-[11px] text-stone-600">
+            <div class="flex justify-between"><span class="text-stone-400">Pemesan:</span> <span id="receiptCustomerName" class="font-bold text-stone-800">-</span></div>
+            <div class="flex justify-between"><span class="text-stone-400">WhatsApp:</span> <span id="receiptCustomerPhone" class="font-bold text-stone-800">-</span></div>
+            <div class="flex justify-between"><span class="text-stone-400">Lokasi COD:</span> <span id="receiptCustomerAddress" class="font-bold text-stone-800 text-right">-</span></div>
+            <div class="flex justify-between"><span class="text-stone-400">Catatan:</span> <span id="receiptCustomerNotes" class="italic text-stone-700">-</span></div>
+          </div>
+
+          <!-- Items Table -->
+          <div class="pt-2 border-t border-dashed border-stone-300">
+            <div class="text-[11px] font-bold text-stone-500 uppercase tracking-wider mb-1.5">Rincian Menu</div>
+            <div id="receiptItemsList" class="space-y-1 text-xs">
+              <!-- Render items -->
+            </div>
+          </div>
+
+          <!-- Total Tagihan -->
+          <div class="pt-2 border-t border-stone-300 flex justify-between items-center text-sm font-extrabold text-stone-900">
+            <span>TOTAL TAGIHAN (COD):</span>
+            <span id="receiptTotalAmount" class="text-brand-700 text-base">Rp 0</span>
+          </div>
+        </div>
+
+        <!-- KOTAK QRIS GENERATED -->
+        <div id="receiptQrisCard" class="bg-gradient-to-b from-red-50/60 to-white p-4 rounded-2xl border-2 border-red-100 text-center space-y-2.5 shadow-xs">
+          <div class="flex items-center justify-center gap-1.5 font-bold text-xs text-red-700 tracking-wider">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-red-600 animate-pulse"></span>
+            <span>PEMBAYARAN QRIS RESMI</span>
+          </div>
+
+          <!-- Container QR Code -->
+          <div class="bg-white p-3 rounded-2xl inline-block border border-stone-200 shadow-md">
+            <div id="receiptQrCodeCanvas" class="w-48 h-48 mx-auto flex items-center justify-center overflow-hidden">
+              <!-- QR Code image / canvas rendered here -->
+            </div>
+          </div>
+
+          <div>
+            <p id="receiptQrisMerchantName" class="font-extrabold text-stone-900 text-sm">PO-ASINAN</p>
+            <p id="receiptQrisBankText" class="text-[11px] text-stone-600 font-medium mt-0.5">BCA 1234567890 a/n PO-Asinan</p>
+            <p class="text-[10px] text-stone-400 mt-1">Buka BCA / Mandiri / GoPay / OVO / Dana / ShopeePay, lalu scan QRIS di atas.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer Actions -->
+      <div class="p-4 border-t border-stone-200 bg-stone-50 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <button 
+          type="button" 
+          onclick="copyActiveReceiptText()" 
+          class="w-full sm:w-auto px-4 py-2.5 text-xs font-bold rounded-xl bg-white border border-stone-300 text-stone-700 hover:bg-stone-100 flex items-center justify-center gap-1.5 transition-all shadow-2xs">
+          <span>📋</span>
+          <span>Salin Teks Struk</span>
+        </button>
+
+        <div class="flex items-center gap-2 w-full sm:w-auto flex-wrap">
+          <button 
+            type="button" 
+            onclick="copyQrisImageToClipboard()" 
+            class="flex-1 sm:flex-none px-3.5 py-2.5 text-xs font-bold rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 flex items-center justify-center gap-1.5 transition-all shadow-2xs"
+            title="Salin gambar QRIS ke clipboard agar bisa langsung di-Paste (Ctrl+V) di WA Web">
+            <span>🖼️</span>
+            <span>Salin Gambar QRIS</span>
+          </button>
+
+          <button 
+            type="button" 
+            onclick="downloadQrisImage()" 
+            class="flex-1 sm:flex-none px-3 py-2.5 text-xs font-bold rounded-xl bg-stone-800 hover:bg-stone-900 text-white flex items-center justify-center gap-1.5 transition-all shadow-2xs">
+            <span>📥</span>
+            <span>Unduh QR</span>
+          </button>
+          
+          <button 
+            type="button" 
+            onclick="shareReceiptAndQrisToWhatsApp()" 
+            id="receiptSendWaBtn" 
+            class="flex-1 sm:flex-none px-4 py-2.5 text-xs font-bold rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white flex items-center justify-center gap-1.5 transition-all shadow-2xs">
+            <span>💬</span>
+            <span>Kirim ke WA</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
   <!-- ==================== MODAL: BAGIKAN LINK PRODUK MENU (ADMIN) ==================== -->
   <div 
     id="adminShareProductModal" 
@@ -1485,6 +1728,17 @@
     let closedMessage = '';
     let currentUploadedImageData = '';
 
+    const DEFAULT_QRIS_CONFIG = {
+      enabled: true,
+      merchantName: 'PO-Asinan',
+      bankInfo: 'BCA: 1234567890 a/n PO-Asinan',
+      qrisData: 'https://po-asinan.pages.dev?pay=qris',
+      qrisImage: ''
+    };
+    let qrisConfig = { ...DEFAULT_QRIS_CONFIG };
+    let activeReceiptData = null;
+    let activeReceiptText = '';
+
     function loadAdminData() {
       try {
         const savedProducts = localStorage.getItem('po_asinan_products_v2');
@@ -1524,6 +1778,17 @@
 
         const savedMsg = localStorage.getItem('po_asinan_closed_msg');
         closedMessage = savedMsg || '';
+
+        const savedQris = localStorage.getItem('po_asinan_qris_v1');
+        if (savedQris) {
+          try {
+            qrisConfig = { ...DEFAULT_QRIS_CONFIG, ...JSON.parse(savedQris) };
+          } catch (e) {
+            qrisConfig = { ...DEFAULT_QRIS_CONFIG };
+          }
+        } else {
+          qrisConfig = { ...DEFAULT_QRIS_CONFIG };
+        }
       } catch (e) {
         console.warn('Error loading storage:', e);
         products = [...DEFAULT_PRODUCTS];
@@ -1750,6 +2015,9 @@
 
       // Render logo preview di settings & header
       renderAdminLogoPreview(storeLogo);
+
+      // Render pengaturan QRIS
+      renderQrisSettingsForm();
 
       // 3. Render Menu Analisis Keuntungan dari Harga Modal (HPP)
       renderProfitDashboard();
@@ -2569,6 +2837,19 @@
         `${idx + 1}. ${item.name} (${item.quantity}x) = ${formatRupiah(item.subtotal || item.price * item.quantity)}`
       ).join('\n');
 
+      let qrisBlock = '';
+      if (qrisConfig.enabled) {
+        const qrPayload = qrisConfig.qrisData || `https://po-asinan.pages.dev?ord=${order.id}&amt=${order.totalPrice}`;
+        const qrisPageUrl = `https://po-asinan.pages.dev/qris.html?id=${order.id}&amt=${order.totalPrice}`;
+        const qrisDirectImgUrl = `https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=${encodeURIComponent(qrPayload)}`;
+        qrisBlock = 
+`--------------------------------
+*PEMBAYARAN QRIS / TRANSFER:*
+• Merchant : ${qrisConfig.merchantName || storeName}
+${qrisConfig.bankInfo ? `• Rekening : ${qrisConfig.bankInfo}\n` : ''}• 📲 Scan / Buka QRIS : ${qrisPageUrl}
+• 🖼️ Gambar QRIS : ${qrisDirectImgUrl}`;
+      }
+
       const receipt = 
 `================================
 *STRUK PESANAN - ${storeName}*
@@ -2580,23 +2861,380 @@ Status : ${order.status.toUpperCase()}
 Nama       : ${order.customerName}
 No. HP     : ${order.customerPhone}
 Lokasi COD : ${order.customerAddress}
-Catatan: ${order.notes || '-'}
+Catatan    : ${order.notes || '-'}
 --------------------------------
 *RINCIAN PESANAN:*
 ${itemsText}
 --------------------------------
-*TOTAL PEMBAYARAN:* ${formatRupiah(order.totalPrice)}
+*TOTAL TAGIHAN (COD):* ${formatRupiah(order.totalPrice)}
+${qrisBlock}
 ================================
 Terima kasih telah memesan di ${storeName}!`;
 
+      activeReceiptData = order;
+      activeReceiptText = receipt;
+
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(receipt).then(() => {
-          showToast(`Struk pesanan #${order.id} berhasil disalin!`);
+          showToast(`Struk & Info QRIS #${order.id} berhasil disalin!`);
         }).catch(() => {
-          prompt('Salin teks struk pesanan di bawah ini:', receipt);
+          // fallback
+        });
+      }
+
+      openReceiptModal(order, receipt);
+    }
+
+    // -------------------------------------------------------------
+    // FITUR MODAL STRUK DIGITAL & QRIS GENERATOR
+    // -------------------------------------------------------------
+    function openReceiptModal(order, receiptText) {
+      const modal = document.getElementById('receiptModal');
+      if (!modal) return;
+
+      activeReceiptData = order;
+      activeReceiptText = receiptText;
+
+      document.getElementById('receiptModalOrderId').textContent = `#${order.id}`;
+      document.getElementById('receiptStoreTitle').textContent = storeName;
+      document.getElementById('receiptDateDisplay').textContent = order.dateDisplay || order.createdAt;
+      document.getElementById('receiptCustomerName').textContent = order.customerName || '-';
+      document.getElementById('receiptCustomerPhone').textContent = order.customerPhone || '-';
+      document.getElementById('receiptCustomerAddress').textContent = order.customerAddress || '-';
+      document.getElementById('receiptCustomerNotes').textContent = order.notes && order.notes !== '-' ? `"${order.notes}"` : '-';
+      document.getElementById('receiptTotalAmount').textContent = formatRupiah(order.totalPrice);
+
+      // Render Items
+      const itemsListEl = document.getElementById('receiptItemsList');
+      if (itemsListEl) {
+        itemsListEl.innerHTML = (order.items || []).map(item => `
+          <div class="flex justify-between items-center py-0.5">
+            <span class="text-stone-800 font-medium">${item.name} <span class="text-stone-400">×${item.quantity}</span></span>
+            <span class="font-bold text-stone-900">${formatRupiah(item.subtotal || item.price * item.quantity)}</span>
+          </div>
+        `).join('');
+      }
+
+      // Render QRIS Card
+      const qrisCard = document.getElementById('receiptQrisCard');
+      const qrCanvas = document.getElementById('receiptQrCodeCanvas');
+      if (qrisConfig.enabled) {
+        if (qrisCard) qrisCard.classList.remove('hidden');
+        document.getElementById('receiptQrisMerchantName').textContent = (qrisConfig.merchantName || storeName).toUpperCase();
+        document.getElementById('receiptQrisBankText').textContent = qrisConfig.bankInfo || 'Scan untuk bayar';
+
+        if (qrCanvas) {
+          if (qrisConfig.qrisImage) {
+            qrCanvas.innerHTML = `<img src="${qrisConfig.qrisImage}" alt="QRIS" class="w-full h-full object-contain" />`;
+          } else {
+            const qrPayload = qrisConfig.qrisData || `https://po-asinan.pages.dev?ord=${order.id}&amt=${order.totalPrice}`;
+            generateQrToContainer(qrCanvas, qrPayload, 190, 190);
+          }
+        }
+      } else {
+        if (qrisCard) qrisCard.classList.add('hidden');
+      }
+
+      // Tombol Kirim ke WhatsApp
+      const waBtn = document.getElementById('receiptSendWaBtn');
+      if (waBtn) {
+        let phone = (order.customerPhone || '').replace(/\D/g, '');
+        if (phone.startsWith('0')) phone = '62' + phone.slice(1);
+        if (phone.startsWith('8')) phone = '62' + phone;
+        waBtn.href = `https://wa.me/${phone}?text=${encodeURIComponent(receiptText)}`;
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeReceiptModal() {
+      const modal = document.getElementById('receiptModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function copyActiveReceiptText() {
+      if (!activeReceiptText) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(activeReceiptText).then(() => {
+          showToast('Teks struk & link QRIS berhasil disalin!');
         });
       } else {
-        prompt('Salin teks struk pesanan di bawah ini:', receipt);
+        prompt('Salin teks struk pesanan di bawah ini:', activeReceiptText);
+      }
+    }
+
+    function downloadQrisImage() {
+      const qrCanvas = document.getElementById('receiptQrCodeCanvas');
+      if (!qrCanvas) return;
+
+      const img = qrCanvas.querySelector('img');
+      const canvas = qrCanvas.querySelector('canvas');
+
+      let downloadUrl = '';
+      if (canvas) {
+        downloadUrl = canvas.toDataURL('image/png');
+      } else if (img && img.src) {
+        downloadUrl = img.src;
+      }
+
+      if (downloadUrl) {
+        const a = document.createElement('a');
+        a.href = downloadUrl;
+        a.download = `QRIS-${activeReceiptData ? activeReceiptData.id : 'PO-Asinan'}.png`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast('Gambar QRIS sedang diunduh!');
+      } else {
+        showToast('Gagal mengunduh gambar QRIS.');
+      }
+    }
+
+    // Salin Gambar QRIS Langsung ke Clipboard (Mudah Paste Ctrl+V di WA Web)
+    async function copyQrisImageToClipboard() {
+      const qrCanvas = document.getElementById('receiptQrCodeCanvas');
+      if (!qrCanvas) {
+        showToast('QR Code belum siap disalin.');
+        return false;
+      }
+
+      try {
+        const canvas = qrCanvas.querySelector('canvas');
+        let blob = null;
+
+        if (canvas) {
+          blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        } else {
+          const img = qrCanvas.querySelector('img');
+          if (img && img.src) {
+            if (img.src.startsWith('data:')) {
+              const res = await fetch(img.src);
+              blob = await res.blob();
+            } else {
+              const tempCanvas = document.createElement('canvas');
+              tempCanvas.width = img.naturalWidth || 300;
+              tempCanvas.height = img.naturalHeight || 300;
+              const ctx = tempCanvas.getContext('2d');
+              ctx.drawImage(img, 0, 0);
+              blob = await new Promise(resolve => tempCanvas.toBlob(resolve, 'image/png'));
+            }
+          }
+        }
+
+        if (blob && navigator.clipboard && window.ClipboardItem) {
+          await navigator.clipboard.write([
+            new ClipboardItem({ 'image/png': blob })
+          ]);
+          showToast('Gambar QRIS disalin! Tekan Ctrl + V di WhatsApp.');
+          return true;
+        } else {
+          showToast('Browser tidak mendukung salin gambar. Gunakan tombol Unduh QR.');
+          return false;
+        }
+      } catch (err) {
+        console.warn('Gagal salin gambar QR:', err);
+        showToast('Gunakan tombol Unduh QR untuk menyimpan gambar.');
+        return false;
+      }
+    }
+
+    // Bagikan Struk & File Gambar QRIS ke WhatsApp
+    async function shareReceiptAndQrisToWhatsApp() {
+      if (!activeReceiptData) return;
+      const order = activeReceiptData;
+      let phone = (order.customerPhone || '').replace(/\D/g, '');
+      if (phone.startsWith('0')) phone = '62' + phone.slice(1);
+      if (phone.startsWith('8')) phone = '62' + phone;
+
+      const waDirectUrl = `https://wa.me/${phone}?text=${encodeURIComponent(activeReceiptText)}`;
+
+      // Coba Web Share API dengan lampiran file gambar (Work di smartphone Android & iOS)
+      const qrCanvas = document.getElementById('receiptQrCodeCanvas');
+      let imageBlob = null;
+
+      try {
+        if (qrCanvas) {
+          const canvas = qrCanvas.querySelector('canvas');
+          if (canvas) {
+            imageBlob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+          } else {
+            const img = qrCanvas.querySelector('img');
+            if (img && img.src) {
+              const res = await fetch(img.src);
+              imageBlob = await res.blob();
+            }
+          }
+        }
+
+        if (imageBlob && navigator.canShare) {
+          const imageFile = new File([imageBlob], `QRIS-${order.id}.png`, { type: 'image/png' });
+          if (navigator.canShare({ files: [imageFile] })) {
+            await navigator.share({
+              files: [imageFile],
+              text: activeReceiptText,
+              title: `Struk & QRIS #${order.id}`
+            });
+            showToast('Struk & Gambar QRIS berhasil dibagikan ke WhatsApp!');
+            return;
+          }
+        }
+      } catch (e) {
+        console.log('Web share tidak didukung / dibatalkan:', e);
+      }
+
+      // Fallback untuk Desktop PC: Otomatis copy gambar ke clipboard & buka WhatsApp Web
+      try {
+        await copyQrisImageToClipboard();
+      } catch (e) {}
+
+      window.open(waDirectUrl, '_blank');
+    }
+
+    // -------------------------------------------------------------
+    // FITUR PENGATURAN QRIS & GENERATOR QR
+    // -------------------------------------------------------------
+    function generateQrToContainer(container, text, width, height) {
+      if (!container) return;
+      container.innerHTML = '';
+      if (typeof QRCode !== 'undefined') {
+        try {
+          new QRCode(container, {
+            text: text,
+            width: width || 180,
+            height: height || 180,
+            colorDark: "#1c1917",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.M
+          });
+          return;
+        } catch (e) {
+          console.warn('QRCode JS error, using fallback API:', e);
+        }
+      }
+      // Fallback API jika library offline/bermasalah
+      const img = document.createElement('img');
+      img.src = `https://api.qrserver.com/v1/create-qr-code/?size=${width || 180}x${height || 180}&data=${encodeURIComponent(text)}&margin=6`;
+      img.alt = 'QR Code';
+      img.className = 'w-full h-full object-contain';
+      container.appendChild(img);
+    }
+
+    function renderQrisSettingsForm() {
+      const enabledCheck = document.getElementById('adminQrisEnabled');
+      const merchantInput = document.getElementById('qrisMerchantName');
+      const bankInput = document.getElementById('qrisBankInfo');
+      const dataInput = document.getElementById('qrisDataInput');
+      const removeBtn = document.getElementById('btnRemoveQrisImg');
+
+      if (enabledCheck) enabledCheck.checked = qrisConfig.enabled !== false;
+      if (merchantInput) merchantInput.value = qrisConfig.merchantName || storeName;
+      if (bankInput) bankInput.value = qrisConfig.bankInfo || '';
+      if (dataInput) dataInput.value = qrisConfig.qrisData || '';
+      if (removeBtn) {
+        if (qrisConfig.qrisImage) removeBtn.classList.remove('hidden');
+        else removeBtn.classList.add('hidden');
+      }
+
+      updateLiveQrisPreview();
+    }
+
+    function updateLiveQrisPreview() {
+      const container = document.getElementById('qrisLivePreviewContainer');
+      if (!container) return;
+
+      container.innerHTML = '';
+      if (qrisConfig.qrisImage) {
+        container.innerHTML = `<img src="${qrisConfig.qrisImage}" alt="QRIS Toko" class="w-full h-full object-contain" />`;
+        return;
+      }
+
+      const inputVal = document.getElementById('qrisDataInput')?.value.trim() || qrisConfig.qrisData || 'https://po-asinan.pages.dev';
+      generateQrToContainer(container, inputVal, 130, 130);
+    }
+
+    function handleSaveQrisConfig(e) {
+      if (e) e.preventDefault();
+      const merchant = document.getElementById('qrisMerchantName')?.value.trim();
+      const bank = document.getElementById('qrisBankInfo')?.value.trim();
+      const qrisData = document.getElementById('qrisDataInput')?.value.trim();
+
+      qrisConfig.merchantName = merchant || storeName;
+      qrisConfig.bankInfo = bank || '';
+      qrisConfig.qrisData = qrisData || `https://po-asinan.pages.dev`;
+
+      saveQrisConfig();
+      updateLiveQrisPreview();
+      showToast('Pengaturan QRIS berhasil disimpan!');
+    }
+
+    function toggleQrisEnabled(checked) {
+      qrisConfig.enabled = checked;
+      saveQrisConfig();
+      showToast(checked ? 'QRIS diaktifkan pada struk pesanan.' : 'QRIS dinonaktifkan.');
+    }
+
+    function saveQrisConfig() {
+      try {
+        localStorage.setItem('po_asinan_qris_v1', JSON.stringify(qrisConfig));
+      } catch (e) {
+        console.error('Failed to save QRIS config:', e);
+      }
+    }
+
+    function handleQrisImageUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          let width = img.width;
+          let height = img.height;
+          const maxSide = 600;
+          if (width > maxSide || height > maxSide) {
+            if (width > height) {
+              height = Math.round((height * maxSide) / width);
+              width = maxSide;
+            } else {
+              width = Math.round((width * maxSide) / height);
+              height = maxSide;
+            }
+          }
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          const compressed = canvas.toDataURL('image/jpeg', 0.85);
+
+          qrisConfig.qrisImage = compressed;
+          saveQrisConfig();
+          renderQrisSettingsForm();
+          showToast('Foto barcode QRIS resmi berhasil diunggah!');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeUploadedQrisImg() {
+      qrisConfig.qrisImage = '';
+      saveQrisConfig();
+      const fileInput = document.getElementById('qrisImageFileInput');
+      if (fileInput) fileInput.value = '';
+      renderQrisSettingsForm();
+      showToast('Foto QRIS dihapus, kembali ke mode Generate QR Otomatis.');
+    }
+
+    function loadSampleQris() {
+      const sample = `00020101021126580016ID.CO.SHOPEE.WWW01189360091800000000000203000514500005802ID5910PO-ASINAN6007JAKARTA61051234562070703A016304ABCD`;
+      const dataInput = document.getElementById('qrisDataInput');
+      if (dataInput) {
+        dataInput.value = sample;
+        qrisConfig.qrisData = sample;
+        updateLiveQrisPreview();
+        showToast('Format QRIS standar berhasil dimuat.');
       }
     }
 
@@ -2928,6 +3566,7 @@ Pre-Order dibuka, jangan sampai kehabisan ya! 🙏`;
           closeProductModal();
           closeManualOrderModal();
           closeAdminShareProductModal();
+          closeReceiptModal();
         }
       });
     });
