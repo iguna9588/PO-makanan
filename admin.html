@@ -1310,20 +1310,11 @@
           <span>Salin Teks Struk</span>
         </button>
 
-        <div class="flex items-center gap-2 w-full sm:w-auto flex-wrap">
-          <button 
-            type="button" 
-            onclick="copyQrisImageToClipboard()" 
-            class="flex-1 sm:flex-none px-3.5 py-2.5 text-xs font-bold rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 flex items-center justify-center gap-1.5 transition-all shadow-2xs"
-            title="Salin gambar QRIS ke clipboard agar bisa langsung di-Paste (Ctrl+V) di WA Web">
-            <span>🖼️</span>
-            <span>Salin Gambar QRIS</span>
-          </button>
-
+        <div class="flex items-center gap-2 w-full sm:w-auto">
           <button 
             type="button" 
             onclick="downloadQrisImage()" 
-            class="flex-1 sm:flex-none px-3 py-2.5 text-xs font-bold rounded-xl bg-stone-800 hover:bg-stone-900 text-white flex items-center justify-center gap-1.5 transition-all shadow-2xs">
+            class="flex-1 sm:flex-none px-3.5 py-2.5 text-xs font-bold rounded-xl bg-stone-800 hover:bg-stone-900 text-white flex items-center justify-center gap-1.5 transition-all shadow-2xs">
             <span>📥</span>
             <span>Unduh QR</span>
           </button>
@@ -2839,15 +2830,8 @@
 
       let qrisBlock = '';
       if (qrisConfig.enabled) {
-        const qrPayload = qrisConfig.qrisData || `https://po-asinan.pages.dev?ord=${order.id}&amt=${order.totalPrice}`;
         const qrisPageUrl = `https://po-asinan.pages.dev/qris.html?id=${order.id}&amt=${order.totalPrice}`;
-        const qrisDirectImgUrl = `https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=${encodeURIComponent(qrPayload)}`;
-        qrisBlock = 
-`--------------------------------
-*PEMBAYARAN QRIS / TRANSFER:*
-• Merchant : ${qrisConfig.merchantName || storeName}
-${qrisConfig.bankInfo ? `• Rekening : ${qrisConfig.bankInfo}\n` : ''}• 📲 Scan / Buka QRIS : ${qrisPageUrl}
-• 🖼️ Gambar QRIS : ${qrisDirectImgUrl}`;
+        qrisBlock = `\n\n${qrisPageUrl}`;
       }
 
       const receipt = 
@@ -3082,11 +3066,7 @@ Terima kasih telah memesan di ${storeName}!`;
         console.log('Web share tidak didukung / dibatalkan:', e);
       }
 
-      // Fallback untuk Desktop PC: Otomatis copy gambar ke clipboard & buka WhatsApp Web
-      try {
-        await copyQrisImageToClipboard();
-      } catch (e) {}
-
+      // Buka chat WhatsApp
       window.open(waDirectUrl, '_blank');
     }
 

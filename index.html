@@ -934,15 +934,8 @@
       try {
         const qrisData = JSON.parse(localStorage.getItem('po_asinan_qris_v1') || '{}');
         if (qrisData.enabled) {
-          const qrPayload = qrisData.qrisData || `https://po-asinan.pages.dev?ord=${orderId}&amt=${total}`;
           const qrisPageUrl = `https://po-asinan.pages.dev/qris.html?id=${orderId}&amt=${total}`;
-          const qrisDirectImgUrl = `https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=${encodeURIComponent(qrPayload)}`;
-          qrisText = 
-`\n--------------------------------
-*PEMBAYARAN QRIS / TRANSFER:*
-• Merchant : ${qrisData.merchantName || storeName}
-${qrisData.bankInfo ? `• Rekening : ${qrisData.bankInfo}\n` : ''}• 📲 Scan / Buka QRIS : ${qrisPageUrl}
-• 🖼️ Gambar QRIS : ${qrisDirectImgUrl}`;
+          qrisText = `\n\n${qrisPageUrl}`;
         }
       } catch (e) {}
 
