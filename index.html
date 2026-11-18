@@ -930,15 +930,6 @@
       const orderLines = items.map(i => `${i.quantity}x ${i.name} - ${formatRupiah(i.subtotal)}`).join('\n');
 
       // Format teks struk sesuai spesifikasi PRD + Kode Pesanan
-      let qrisText = '';
-      try {
-        const qrisData = JSON.parse(localStorage.getItem('po_asinan_qris_v1') || '{}');
-        if (qrisData.enabled) {
-          const qrisPageUrl = `https://po-asinan.pages.dev/qris.html?id=${orderId}&amt=${total}`;
-          qrisText = `\n\n${qrisPageUrl}`;
-        }
-      } catch (e) {}
-
       const receipt = 
 `Halo ${storeName}, saya ingin memesan:
 [Kode Pesanan: #${orderId}]
@@ -951,7 +942,7 @@ Informasi Pemesan (COD):
 Nama: ${name}
 No. WA: ${phone}
 Lokasi COD: ${address}
-Catatan: ${notes || '-'}${qrisText}`;
+Catatan: ${notes || '-'}`;
 
       // 2. PENCATATAN PESANAN KONSUMEN OTOMATIS KE DATABASE ADMIN
       const newOrderRecord = {

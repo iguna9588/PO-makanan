@@ -2828,12 +2828,6 @@
         `${idx + 1}. ${item.name} (${item.quantity}x) = ${formatRupiah(item.subtotal || item.price * item.quantity)}`
       ).join('\n');
 
-      let qrisBlock = '';
-      if (qrisConfig.enabled) {
-        const qrisPageUrl = `https://po-asinan.pages.dev/qris.html?id=${order.id}&amt=${order.totalPrice}`;
-        qrisBlock = `\n\n${qrisPageUrl}`;
-      }
-
       const receipt = 
 `================================
 *STRUK PESANAN - ${storeName}*
@@ -2851,7 +2845,6 @@ Catatan    : ${order.notes || '-'}
 ${itemsText}
 --------------------------------
 *TOTAL TAGIHAN (COD):* ${formatRupiah(order.totalPrice)}
-${qrisBlock}
 ================================
 Terima kasih telah memesan di ${storeName}!`;
 
