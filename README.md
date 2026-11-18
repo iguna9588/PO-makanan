@@ -10,7 +10,8 @@ Aplikasi web pemesanan makanan (*single-page food order system*) untuk bisnis **
 | :--- | :--- |
 | **`index.html`** | Halaman utama untuk **Konsumen** (tampilan menu 2-kolom, sticky cart, mobile floating bottom bar, dan checkout WhatsApp). |
 | **`admin.html`** | Halaman **Panel Pengelola Toko (Admin / Owner)** terkunci kata sandi untuk kelola menu, harga, foto, status buka/tutup order, dan nomor WhatsApp. |
-| **`docs/prd_po_asinan.md`** | Dokumen spesifikasi kebutuhan produk (*Product Requirements Document*). |
+| **`deploy-cloudflare-pages.bat`** | Script 1-klik untuk deploy website statis ke **Cloudflare Pages** (online 24/7 di cloud global CDN gratis). |
+| **`deploy-cloudflare-tunnel.bat`** | Script interaktif untuk menjalankan website dari komputer/laptop lokal via **Cloudflare Tunnel** (`trycloudflare.com`). |
 
 ---
 
@@ -74,7 +75,19 @@ Karena aplikasi ini dibangun murni menggunakan **HTML5, Tailwind CSS via CDN, da
 2. Masuk ke **Settings** > **Pages** > pilih branch `main` dan folder `root`.
 3. Klik **Save**. Web Anda akan aktif di `https://username.github.io/PO-makanan`.
 
-### Opsi D: Deploy Langsung dari Komputer via Cloudflare Tunnel (1-Klik Bat File)
+### Opsi D: Deploy ke Cloudflare Pages (Hosting Permanen 24/7 di Cloud Gratis)
+Sangat direkomendasikan agar website selalu aktif di internet tanpa perlu komputer/laptop Anda menyala:
+1. **Cara Cepat via Script**:
+   - Klik ganda file **`deploy-cloudflare-pages.bat`**.
+   - Pilih menu **[1] Deploy ke Cloudflare Pages**.
+   - Jika belum login, browser otomatis terbuka untuk klik "Allow/Authorize".
+   - Website langsung online di: `https://po-makanan.pages.dev`
+2. **Cara via Terminal (Wrangler CLI)**:
+   ```bash
+   npx wrangler pages deploy . --project-name=po-makanan
+   ```
+
+### Opsi E: Deploy Langsung dari Komputer via Cloudflare Tunnel (1-Klik Bat File)
 Jika Anda ingin menjalankan toko langsung dari komputer/laptop dan langsung mendapatkan link HTTPS publik tanpa upload ke hosting:
 1. **Cara Cepat (1-Klik)**:
    - Cukup klik ganda (double-click) file **`start-tunnel.bat`**.
