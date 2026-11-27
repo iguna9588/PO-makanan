@@ -153,8 +153,8 @@
           </div>
         </div>
 
-        <!-- Grid Menu Produk Konsumen (Responsif Mobile & Desktop) -->
-        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Grid Menu Produk Konsumen (Responsif Mobile & Desktop GoFood Style) -->
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5">
           <!-- Render via JavaScript -->
         </div>
 
@@ -703,42 +703,77 @@
       }
 
       grid.innerHTML = filtered.map(item => `
-        <article id="menu-card-${item.id}" class="bg-white rounded-2xl border border-stone-200 shadow-xs hover:border-stone-300 transition-all flex flex-col overflow-hidden">
-          <div class="h-32 sm:h-44 md:h-48 bg-stone-100 overflow-hidden relative">
-            <img 
-              src="${item.image}" 
-              alt="${item.name}" 
-              loading="lazy"
-              class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-              onerror="this.src='https://placehold.co/600x400/f1f5f9/16a34a?text=${encodeURIComponent(item.name)}'"
-            />
-            <span class="absolute top-2.5 left-2.5 bg-white/95 backdrop-blur-xs text-[10px] font-bold text-stone-700 px-2 py-0.5 rounded-md shadow-2xs capitalize">
-              ${item.category === 'buah' ? '🥭 Asinan Buah' : '🥬 Asinan Sayur'}
-            </span>
-          </div>
-
-          <div class="p-4 flex-1 flex flex-col justify-between">
+        <article id="menu-card-${item.id}" class="bg-white rounded-2xl border border-stone-200/90 shadow-2xs hover:border-stone-300 transition-all p-3 sm:p-3.5 flex gap-3 sm:gap-4 items-center justify-between overflow-hidden">
+          
+          <!-- Sisi Kiri: Info Menu, Kategori, Deskripsi & Harga -->
+          <div class="flex-1 min-w-0 pr-1 flex flex-col justify-between self-stretch py-0.5">
             <div>
-              <h3 class="font-bold text-sm sm:text-base text-stone-900 line-clamp-1">${item.name}</h3>
-              <p class="text-xs text-stone-500 line-clamp-2 mt-1 leading-relaxed">${item.description || 'Porsi asinan segar higienis.'}</p>
+              <span class="inline-block text-[10px] font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md mb-1 capitalize">
+                ${item.category === 'buah' ? '🥭 Asinan Buah' : '🥬 Asinan Sayur'}
+              </span>
+              <h3 class="font-bold text-xs sm:text-sm md:text-base text-stone-900 leading-snug line-clamp-2">${item.name}</h3>
+              <p class="text-[11px] text-stone-500 line-clamp-2 mt-1 leading-relaxed">${item.description || 'Porsi asinan segar higienis.'}</p>
             </div>
 
-            <div class="pt-3 mt-3 border-t border-stone-100 flex items-center justify-between gap-2">
-              <div>
-                <span class="text-[10px] text-stone-400 block font-medium">Harga</span>
-                <span class="text-sm sm:text-base font-extrabold text-stone-900">${formatRupiah(item.price)}</span>
-              </div>
-              <button 
-                type="button" 
-                onclick="addToCart('${item.id}')" 
-                ${orderStatus === 'closed' ? 'disabled' : ''}
-                class="inline-flex items-center gap-1 ${orderStatus === 'closed' ? 'bg-stone-300 text-stone-500 cursor-not-allowed' : 'bg-brand-600 hover:bg-brand-700 active:scale-95 text-white'} text-xs font-bold px-3 py-2 rounded-xl transition-all min-h-[38px]">
-                <span>${orderStatus === 'closed' ? 'Tutup' : '+ Keranjang'}</span>
-              </button>
+            <div class="mt-2.5 pt-1 flex items-center justify-between">
+              <span class="text-xs sm:text-sm md:text-base font-extrabold text-stone-900">${formatRupiah(item.price)}</span>
             </div>
           </div>
+
+          <!-- Sisi Kanan: Foto Makanan & Tombol Tambah (GoFood Style) -->
+          <div class="relative flex-shrink-0 flex flex-col items-center w-24 sm:w-28">
+            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden bg-stone-100 border border-stone-200/80 shadow-2xs">
+              <img 
+                src="${item.image}" 
+                alt="${item.name}" 
+                loading="lazy"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                onerror="this.src='https://placehold.co/200x200/f1f5f9/16a34a?text=${encodeURIComponent(item.name)}'"
+              />
+            </div>
+
+            <!-- Tombol Tambah GoFood Style -->
+            <div id="btn-container-${item.id}" class="mt-[-14px] z-10 w-full px-1">
+              <!-- Diisi otomatis oleh updateMenuCardButtons() -->
+            </div>
+          </div>
+
         </article>
       `).join('');
+
+      updateMenuCardButtons();
+    }
+
+    function updateMenuCardButtons() {
+      products.forEach(item => {
+        const btnContainer = document.getElementById(`btn-container-${item.id}`);
+        if (!btnContainer) return;
+        const qty = cart[item.id] || 0;
+        if (orderStatus === 'closed') {
+          btnContainer.innerHTML = `
+            <button disabled class="w-full py-1.5 px-2 rounded-xl text-[11px] font-bold bg-stone-200 text-stone-500 cursor-not-allowed">
+              Tutup
+            </button>
+          `;
+        } else if (qty > 0) {
+          btnContainer.innerHTML = `
+            <div class="flex items-center justify-between bg-emerald-600 text-white rounded-xl shadow-xs py-1 px-1.5 w-full text-xs font-bold">
+              <button type="button" onclick="modifyQty('${item.id}', -1)" class="w-6 h-6 flex items-center justify-center hover:bg-emerald-700 rounded-lg active:scale-90 font-black">-</button>
+              <span class="px-1 text-xs font-bold">${qty}</span>
+              <button type="button" onclick="modifyQty('${item.id}', 1)" class="w-6 h-6 flex items-center justify-center hover:bg-emerald-700 rounded-lg active:scale-90 font-black">+</button>
+            </div>
+          `;
+        } else {
+          btnContainer.innerHTML = `
+            <button 
+              type="button" 
+              onclick="addToCart('${item.id}')" 
+              class="w-full py-1.5 px-2 rounded-xl text-xs font-bold shadow-xs bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white flex items-center justify-center gap-1 transition-all">
+              <span>+ Tambah</span>
+            </button>
+          `;
+        }
+      });
     }
 
     function setFilter(cat) {
@@ -864,6 +899,8 @@
           `).join('');
         }
       }
+
+      updateMenuCardButtons();
     }
 
     // Smooth Scroll ke Checkout untuk Pengguna Ponsel
