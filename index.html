@@ -1,19 +1,24 @@
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>🥗 PO-Asinan | Segar • Alami • Nikmat</title>
-  <meta name="description" content="Pesan asinan buah dan sayur segar PO-Asinan secara online. Bumbu kuah otentik asam pedas manis, pemesanan praktis langsung via WhatsApp!" />
-  
+  <meta name="description"
+    content="Pesan asinan buah dan sayur segar PO-Asinan secara online. Bumbu kuah otentik asam pedas manis, pemesanan praktis langsung via WhatsApp!" />
+
   <!-- Logo / Favicon di Title Bar Browser Tab -->
-  <link rel="icon" id="faviconTag" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='25' fill='%2316a34a'/><text y='70' x='15' font-size='65'>🥗</text></svg>">
-  
+  <link rel="icon" id="faviconTag" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='25' fill='%2316a34a'/><text y='70' x='15' font-size='65'>🥗</text></svg>">
+
   <!-- Open Graph / Meta untuk Share di WhatsApp, Instagram & Facebook -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="PO-Asinan | Sensasi Asinan Buah & Sayur Segar" />
-  <meta property="og:description" content="Pesan asinan segar buatan rumah berkualitas. Bumbu asam manis pedas otentik. Klik untuk memilih menu dan pesan langsung!" />
-  <meta property="og:image" content="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=1200&q=80" />
+  <meta property="og:description"
+    content="Pesan asinan segar buatan rumah berkualitas. Bumbu asam manis pedas otentik. Klik untuk memilih menu dan pesan langsung!" />
+  <meta property="og:image"
+    content="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=1200&q=80" />
   <meta name="theme-color" content="#16a34a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -21,8 +26,9 @@
   <!-- Font Modern: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- QRCode.js via CDN untuk Generate QRIS -->
@@ -54,56 +60,83 @@
   </script>
   <style>
     /* Scrollbar halus */
-    ::-webkit-scrollbar { width: 5px; height: 5px; }
-    ::-webkit-scrollbar-track { background: #f8fafc; }
-    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f8fafc;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
     .badge-pop {
       animation: pop 0.25s ease-out;
     }
+
     @keyframes pop {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.3); }
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.3);
+      }
     }
+
     /* Safe-area padding untuk layar HP berponi */
     .pb-safe {
       padding-bottom: env(safe-area-inset-bottom, 1rem);
     }
   </style>
 </head>
-<body class="bg-stone-100 text-stone-800 font-sans min-h-screen flex flex-col antialiased selection:bg-brand-500 selection:text-white pb-20 lg:pb-0">
+
+<body
+  class="bg-stone-100 text-stone-800 font-sans min-h-screen flex flex-col antialiased selection:bg-brand-500 selection:text-white pb-20 lg:pb-0">
 
   <!-- ==================== HEADER KONSUMEN ==================== -->
   <!-- Logo PO-Asinan di Sebelah KIRI, Status Pre-Order di Sebelah KANAN -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      
+
       <!-- 1. LOGO PO-ASINAN DI SEBELAH KIRI (Bisa Diubah via Upload Logo Toko di Admin) -->
       <a href="index.html" class="flex items-center gap-2.5 group">
-        <div id="headerLogoContainer" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-brand-600 flex items-center justify-center text-white font-extrabold text-base shadow-sm group-hover:scale-105 transition-transform overflow-hidden relative flex-shrink-0">
+        <div id="headerLogoContainer"
+          class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-brand-600 flex items-center justify-center text-white font-extrabold text-base shadow-sm group-hover:scale-105 transition-transform overflow-hidden relative flex-shrink-0">
           <span id="headerDefaultLogo">🥗</span>
           <img id="headerCustomLogo" src="" alt="Logo Toko" class="w-full h-full object-cover hidden" />
         </div>
         <div class="text-left">
-          <span id="headerStoreName" class="text-base sm:text-lg font-extrabold text-stone-900 tracking-tight block leading-tight">PO-Asinan</span>
+          <span id="headerStoreName"
+            class="text-base sm:text-lg font-extrabold text-stone-900 tracking-tight block leading-tight">PO-Asinan</span>
           <span class="text-[10px] sm:text-[11px] text-stone-500 font-medium block">Segar • Alami • Nikmat</span>
         </div>
       </a>
 
       <!-- 2. STATUS PRE-ORDER DI SEBELAH KANAN (Dinamis: Buka / Tutup Order) -->
       <div class="flex items-center gap-2">
-        <div id="headerPreOrderBadge" class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-brand-700 bg-brand-50 border border-brand-200 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full shadow-2xs">
+        <div id="headerPreOrderBadge"
+          class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-brand-700 bg-brand-50 border border-brand-200 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full shadow-2xs">
           <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
           <span>Pre-Order Dibuka</span>
         </div>
 
         <!-- Tombol Scroll Cepat ke Keranjang di Mobile -->
-        <a 
-          href="#section-checkout" 
-          onclick="scrollToCheckout()"
+        <a href="#section-checkout" onclick="scrollToCheckout()"
           class="inline-flex lg:hidden items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-300 transition-colors">
           <span>🛒</span>
-          <span id="headerMobileCount" class="w-4 h-4 rounded-full bg-brand-600 text-white flex items-center justify-center text-[9px] font-extrabold">0</span>
+          <span id="headerMobileCount"
+            class="w-4 h-4 rounded-full bg-brand-600 text-white flex items-center justify-center text-[9px] font-extrabold">0</span>
         </a>
       </div>
 
@@ -113,7 +146,8 @@
   <!-- ==================== BANNER NOTIFIKASI JIKA PRE-ORDER TUTUP ==================== -->
   <div id="storeClosedBanner" class="bg-red-600 text-white px-4 py-2.5 text-center text-xs font-bold shadow-xs hidden">
     <span class="inline-block mr-1">⛔</span>
-    <span id="storeClosedText">Mohon maaf, saat ini Pre-Order sedang ditutup oleh pemilik toko. Belum menerima pesanan baru.</span>
+    <span id="storeClosedText">Mohon maaf, saat ini Pre-Order sedang ditutup oleh pemilik toko. Belum menerima pesanan
+      baru.</span>
   </div>
 
   <!-- ==================== HERO SECTION (TENGAH / CENTERED) ==================== -->
@@ -123,7 +157,8 @@
         Asinan Buah & Sayur Segar
       </h1>
       <p class="text-stone-500 text-xs sm:text-sm max-w-xl mx-auto leading-relaxed">
-        Kombinasi buah tropis renyah dan sayuran alami berpadu kuah asam pedas manis segar. Pilih menu favorit Anda dan langsung selesaikan pesanan dengan mudah!
+        Kombinasi buah tropis renyah dan sayuran alami berpadu kuah asam pedas manis segar. Pilih menu favorit Anda dan
+        langsung selesaikan pesanan dengan mudah!
       </p>
     </div>
   </section>
@@ -132,14 +167,15 @@
   <!-- Kolom 1: Pilihan Menu | Kolom 2: Keranjang & Checkout -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      
+
       <!-- ========================================== -->
       <!-- KOLOM KIRI (7/12): PILIHAN MENU KATALOG    -->
       <!-- ========================================== -->
       <section class="lg:col-span-7 xl:col-span-7 space-y-4">
-        
+
         <!-- Filter Kategori & Judul Bagian Menu -->
-        <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div
+          class="bg-white p-4 rounded-2xl border border-stone-200 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 class="text-sm sm:text-base font-extrabold text-stone-900">Pilihan Menu</h2>
             <p class="text-[11px] sm:text-xs text-stone-500">Pilih menu dan tentukan porsi pesanan.</p>
@@ -147,9 +183,15 @@
 
           <!-- Kategori Filter Pills (Mudah Ditap di Ponsel) -->
           <div id="filterCategoryContainer" class="flex flex-wrap gap-1.5 text-xs font-semibold">
-            <button onclick="setFilter('all')" class="cat-pill active px-3 py-1.5 rounded-lg bg-stone-900 text-white transition-all" data-cat="all">Semua Menu</button>
-            <button onclick="setFilter('buah')" class="cat-pill px-3 py-1.5 rounded-lg bg-white border border-stone-200 text-stone-600 hover:bg-stone-50 transition-all" data-cat="buah">Asinan Buah</button>
-            <button onclick="setFilter('sayur')" class="cat-pill px-3 py-1.5 rounded-lg bg-white border border-stone-200 text-stone-600 hover:bg-stone-50 transition-all" data-cat="sayur">Asinan Sayur</button>
+            <button onclick="setFilter('all')"
+              class="cat-pill active px-3 py-1.5 rounded-lg bg-stone-900 text-white transition-all" data-cat="all">Semua
+              Menu</button>
+            <button onclick="setFilter('buah')"
+              class="cat-pill px-3 py-1.5 rounded-lg bg-white border border-stone-200 text-stone-600 hover:bg-stone-50 transition-all"
+              data-cat="buah">Asinan Buah</button>
+            <button onclick="setFilter('sayur')"
+              class="cat-pill px-3 py-1.5 rounded-lg bg-white border border-stone-200 text-stone-600 hover:bg-stone-50 transition-all"
+              data-cat="sayur">Asinan Sayur</button>
           </div>
         </div>
 
@@ -164,9 +206,9 @@
       <!-- KOLOM KANAN (5/12): KERANJANG & CHECKOUT   -->
       <!-- ========================================== -->
       <aside id="section-checkout" class="lg:col-span-5 xl:col-span-5 lg:sticky lg:top-20 space-y-4">
-        
+
         <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
-          
+
           <!-- Header Keranjang & Checkout -->
           <div class="px-5 py-4 border-b border-stone-200 bg-stone-50/80 flex items-center justify-between">
             <div class="flex items-center gap-2">
@@ -176,12 +218,9 @@
                 <p id="cartSubtitle" class="text-[11px] text-stone-500">0 item dipilih</p>
               </div>
             </div>
-            
+
             <!-- Tombol Kosongkan Otomatis / Reset Cepat 1-Klik -->
-            <button 
-              id="btnClearCart" 
-              type="button" 
-              onclick="clearCartDirectly()" 
+            <button id="btnClearCart" type="button" onclick="clearCartDirectly()"
               title="Bersihkan seketika seluruh item di keranjang"
               class="text-xs text-red-600 hover:text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 px-2.5 py-1 rounded-lg font-semibold flex items-center gap-1 transition-all active:scale-95 shadow-2xs hidden">
               <span>🗑️ Kosongkan</span>
@@ -190,26 +229,28 @@
 
           <!-- Isi Keranjang & Formulir -->
           <div class="p-4 sm:p-5 space-y-5 max-h-[calc(100vh-140px)] overflow-y-auto">
-            
+
             <!-- 1. Daftar Item Pesanan Saat Ini -->
             <div>
               <div class="flex items-center justify-between mb-2">
                 <span class="text-xs font-bold text-stone-500 uppercase tracking-wider block">Rincian Item</span>
                 <!-- Badge Indikator Auto-Clear Real-Time -->
-                <div id="autoClearBadge" class="inline-flex items-center gap-1 text-[10px] text-emerald-800 bg-emerald-50 font-bold px-2 py-0.5 rounded-md border border-emerald-200 shadow-2xs">
+                <div id="autoClearBadge"
+                  class="inline-flex items-center gap-1 text-[10px] text-emerald-800 bg-emerald-50 font-bold px-2 py-0.5 rounded-md border border-emerald-200 shadow-2xs">
                   <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                   <span>Auto-Clear:</span>
                   <span id="autoClearCountdown" class="font-mono text-emerald-700">05:00</span>
                 </div>
               </div>
-              
+
               <!-- Container List Item -->
               <div id="cartItemsList" class="space-y-2.5">
                 <!-- Di-render via JS -->
               </div>
 
               <!-- State Kosong Jika Belum Ada Menu Terpilih -->
-              <div id="cartEmptyState" class="py-10 text-center bg-stone-50 rounded-xl border border-dashed border-stone-200">
+              <div id="cartEmptyState"
+                class="py-10 text-center bg-stone-50 rounded-xl border border-dashed border-stone-200">
                 <span class="text-3xl block mb-2">🧺</span>
                 <h4 class="text-xs font-bold text-stone-700">Keranjang Masih Kosong</h4>
                 <p class="text-[11px] text-stone-400 mt-0.5 max-w-xs mx-auto">
@@ -222,7 +263,8 @@
             <div id="checkoutFormWrapper" class="border-t border-stone-200 pt-4 space-y-3 hidden">
               <div>
                 <span class="text-xs font-bold text-stone-700 uppercase tracking-wider block">Form Pemesanan COD</span>
-                <p class="text-[11px] text-stone-400">Lengkapi data berikut untuk mengirim pesanan langsung ke WhatsApp.</p>
+                <p class="text-[11px] text-stone-400">Lengkapi data berikut untuk mengirim pesanan langsung ke WhatsApp.
+                </p>
               </div>
 
               <!-- Input Nama Lengkap -->
@@ -230,13 +272,8 @@
                 <label for="buyerName" class="block text-xs font-bold text-stone-700 mb-1">
                   Nama Lengkap <span class="text-red-500">*</span>
                 </label>
-                <input 
-                  type="text" 
-                  id="buyerName" 
-                  autocomplete="name"
-                  placeholder="Contoh: Budi Santoso" 
-                  class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white"
-                />
+                <input type="text" id="buyerName" autocomplete="name" placeholder="Contoh: Budi Santoso"
+                  class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white" />
               </div>
 
               <!-- Input No. WhatsApp Pembeli -->
@@ -244,13 +281,8 @@
                 <label for="buyerPhone" class="block text-xs font-bold text-stone-700 mb-1">
                   Nomor WhatsApp Anda <span class="text-red-500">*</span>
                 </label>
-                <input 
-                  type="tel" 
-                  id="buyerPhone" 
-                  autocomplete="tel"
-                  placeholder="Contoh: 081234567890" 
-                  class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white"
-                />
+                <input type="tel" id="buyerPhone" autocomplete="tel" placeholder="Contoh: 081234567890"
+                  class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white" />
               </div>
 
               <!-- Input Lokasi COD -->
@@ -258,12 +290,9 @@
                 <label for="buyerAddress" class="block text-xs font-bold text-stone-700 mb-1">
                   Lokasi COD <span class="text-red-500">*</span>
                 </label>
-                <textarea 
-                  id="buyerAddress" 
-                  rows="2" 
-                  placeholder="Contoh: Gedung A Lt. 2, Depan Lobby, Titik Temu, dll..." 
-                  class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white resize-none"
-                ></textarea>
+                <textarea id="buyerAddress" rows="2"
+                  placeholder="Contoh: Gedung A Lt. 2, Depan Lobby, Titik Temu, dll..."
+                  class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white resize-none"></textarea>
               </div>
 
               <!-- Input Catatan Tambahan (Opsional) -->
@@ -271,18 +300,16 @@
                 <label for="orderNotes" class="block text-xs font-bold text-stone-700 mb-1">
                   Catatan Tambahan <span class="text-stone-400 font-normal">(Opsional)</span>
                 </label>
-                <input 
-                  type="text" 
-                  id="orderNotes" 
-                  placeholder="Contoh: Kuah dipisah, pedas sedang, kerupuk banyak" 
-                  class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white"
-                />
+                <input type="text" id="orderNotes" placeholder="Contoh: Kuah dipisah, pedas sedang, kerupuk banyak"
+                  class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white" />
               </div>
 
               <!-- Notifikasi Auto-Clear untuk Konsumen -->
-              <div class="p-2.5 bg-emerald-50 rounded-xl border border-emerald-200/80 text-[11px] text-emerald-800 flex items-start gap-2">
+              <div
+                class="p-2.5 bg-emerald-50 rounded-xl border border-emerald-200/80 text-[11px] text-emerald-800 flex items-start gap-2">
                 <span class="text-sm">💡</span>
-                <span>Keranjang otomatis dikosongkan setelah pesanan dikirim atau saat halaman web direfresh agar pesanan tidak tertinggal atau tercampur.</span>
+                <span>Keranjang otomatis dikosongkan setelah pesanan dikirim atau saat halaman web direfresh agar
+                  pesanan tidak tertinggal atau tercampur.</span>
               </div>
             </div>
 
@@ -293,20 +320,20 @@
             <div class="flex items-center justify-between">
               <div>
                 <span class="text-xs text-stone-500 block font-medium">Total Tagihan:</span>
-                <span class="text-[10px] text-emerald-600 font-semibold">*Sistem Pembayaran COD (Bayar saat terima)</span>
+                <span class="text-[10px] text-emerald-600 font-semibold">*Sistem Pembayaran COD (Bayar saat
+                  terima)</span>
               </div>
               <span id="cartTotalPrice" class="text-lg sm:text-xl font-extrabold text-brand-700">Rp 0</span>
             </div>
 
             <!-- Tombol Kirim Pesanan via WA (Dinamis: Di-disable jika Tutup Order) -->
-            <button 
-              id="btnSubmitCheckout"
-              type="button" 
-              onclick="sendOrderViaWhatsApp()" 
+            <button id="btnSubmitCheckout" type="button" onclick="sendOrderViaWhatsApp()"
               class="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-white bg-[#25D366] hover:bg-[#20ba59] active:scale-[0.98] shadow-md shadow-emerald-600/20 transition-all text-xs sm:text-sm">
               <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.086.275.072.376-.043.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.203c.043.072.043.419-.101.824z" />
-                <path d="M12 2C6.477 2 2 6.477 2 12c0 1.891.526 3.662 1.444 5.176L2 22l4.981-1.306A9.957 9.957 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18.15c-1.603 0-3.117-.464-4.402-1.264l-.316-.197-2.966.778.792-2.894-.207-.329A8.106 8.106 0 013.85 12c0-4.494 3.656-8.15 8.15-8.15 4.495 0 8.15 3.656 8.15 8.15 0 4.495-3.655 8.15-8.15 8.15z" />
+                <path
+                  d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.086.275.072.376-.043.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.203c.043.072.043.419-.101.824z" />
+                <path
+                  d="M12 2C6.477 2 2 6.477 2 12c0 1.891.526 3.662 1.444 5.176L2 22l4.981-1.306A9.957 9.957 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18.15c-1.603 0-3.117-.464-4.402-1.264l-.316-.197-2.966.778.792-2.894-.207-.329A8.106 8.106 0 013.85 12c0-4.494 3.656-8.15 8.15-8.15 4.495 0 8.15 3.656 8.15 8.15 0 4.495-3.655 8.15-8.15 8.15z" />
               </svg>
               <span id="btnSubmitText">Kirim Pesanan via WA</span>
             </button>
@@ -321,41 +348,43 @@
 
 
   <!-- ==================== MODAL KONFIRMASI SUKSES PEMESANAN (AUTO-CLEAR) ==================== -->
-  <div 
-    id="orderSuccessModal" 
+  <div id="orderSuccessModal"
     class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/70 backdrop-blur-xs hidden">
-    <div class="bg-white rounded-3xl p-6 sm:p-7 max-w-sm w-full text-center space-y-4 shadow-2xl border border-stone-200">
-      <div class="w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-200 mx-auto flex items-center justify-center text-3xl shadow-2xs">
+    <div
+      class="bg-white rounded-3xl p-6 sm:p-7 max-w-sm w-full text-center space-y-4 shadow-2xl border border-stone-200">
+      <div
+        class="w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-200 mx-auto flex items-center justify-center text-3xl shadow-2xs">
         ✅
       </div>
       <div>
         <h3 class="text-lg font-extrabold text-stone-900 tracking-tight">Pesanan Diteruskan ke WhatsApp!</h3>
-        <div class="mt-2 inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 border border-emerald-200 rounded-xl text-xs font-mono font-bold text-emerald-800">
+        <div
+          class="mt-2 inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 border border-emerald-200 rounded-xl text-xs font-mono font-bold text-emerald-800">
           <span>Kode:</span>
           <span id="successOrderCodeBadge">#ORD-123456</span>
         </div>
         <p class="text-xs text-stone-500 mt-2 leading-relaxed">
-          Pesanan telah dicatat oleh sistem toko dan keranjang Anda telah <strong class="text-emerald-700">otomatis dikosongkan</strong>.
+          Pesanan telah dicatat oleh sistem toko dan keranjang Anda telah <strong class="text-emerald-700">otomatis
+            dikosongkan</strong>.
         </p>
 
         <!-- KOTAK QRIS KONSUMEN (Jika Diaktifkan) -->
-        <div id="customerQrisBox" class="mt-3 p-3 bg-stone-50 rounded-2xl border border-stone-200 text-center space-y-2 hidden">
+        <div id="customerQrisBox"
+          class="mt-3 p-3 bg-stone-50 rounded-2xl border border-stone-200 text-center space-y-2 hidden">
           <div class="flex items-center justify-center gap-1.5 text-xs font-bold text-red-700">
             <span class="w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
             <span>Scan QRIS untuk Bayar Non-Tunai</span>
           </div>
           <div class="bg-white p-2 rounded-xl inline-block border border-stone-200 shadow-xs">
-            <div id="customerQrisCanvas" class="w-32 h-32 mx-auto flex items-center justify-center overflow-hidden"></div>
+            <div id="customerQrisCanvas" class="w-32 h-32 mx-auto flex items-center justify-center overflow-hidden">
+            </div>
           </div>
           <div>
             <p id="customerQrisMerchant" class="text-xs font-bold text-stone-900">PO-ASINAN</p>
             <p id="customerQrisBank" class="text-[10px] text-stone-500 mt-0.5">BCA 1234567890 a/n PO-Asinan</p>
           </div>
           <div class="pt-1">
-            <a 
-              id="customerQrisFullPageBtn" 
-              href="qris.html" 
-              target="_blank" 
+            <a id="customerQrisFullPageBtn" href="qris.html" target="_blank"
               class="inline-flex items-center gap-1 text-[11px] font-bold text-red-600 hover:text-red-700 bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-lg border border-red-200 transition-colors">
               <span>💳 Buka Halaman QRIS Lengkap</span>
               <span>&rarr;</span>
@@ -364,9 +393,7 @@
         </div>
       </div>
       <div class="pt-2">
-        <button 
-          type="button" 
-          onclick="closeOrderSuccessModal()" 
+        <button type="button" onclick="closeOrderSuccessModal()"
           class="w-full py-3 px-4 rounded-xl font-bold text-xs text-white bg-stone-900 hover:bg-stone-800 transition-all shadow-sm">
           Pesan Menu Baru Lagi &rarr;
         </button>
@@ -375,8 +402,7 @@
   </div>
 
   <!-- ==================== TOAST NOTIFIKASI ==================== -->
-  <div 
-    id="toastBox" 
+  <div id="toastBox"
     class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 bg-stone-900 text-white px-4 py-2.5 rounded-xl shadow-xl transition-all duration-300 opacity-0 pointer-events-none transform translate-y-2 text-xs font-semibold">
     <span class="w-2 h-2 rounded-full bg-brand-500"></span>
     <span id="toastMsg">Notifikasi</span>
@@ -384,15 +410,19 @@
 
   <!-- ==================== FOOTER KONSUMEN ==================== -->
   <footer class="bg-white border-t border-stone-200 py-6 mt-12 text-xs text-stone-500">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+    <div
+      class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
       <div class="flex items-center gap-2.5">
-        <div id="footerLogoContainer" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-brand-600 flex items-center justify-center text-white font-extrabold text-base shadow-sm overflow-hidden relative flex-shrink-0">
+        <div id="footerLogoContainer"
+          class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-brand-600 flex items-center justify-center text-white font-extrabold text-base shadow-sm overflow-hidden relative flex-shrink-0">
           <span id="footerDefaultLogo">🥗</span>
           <img id="footerCustomLogo" src="" alt="Logo Toko" class="w-full h-full object-cover hidden" />
         </div>
         <div class="text-left">
-          <span id="footerStoreName" class="text-base sm:text-lg font-extrabold text-stone-900 tracking-tight block leading-tight">PO-Asinan</span>
-          <span id="footerStoreTagline" class="text-[10px] sm:text-[11px] text-stone-500 font-medium block">Segar • Alami • Nikmat</span>
+          <span id="footerStoreName"
+            class="text-base sm:text-lg font-extrabold text-stone-900 tracking-tight block leading-tight">PO-Asinan</span>
+          <span id="footerStoreTagline" class="text-[10px] sm:text-[11px] text-stone-500 font-medium block">Segar •
+            Alami • Nikmat</span>
         </div>
       </div>
       <div class="text-stone-400 text-[11px]">
@@ -486,7 +516,7 @@
         try {
           localStorage.removeItem('po_asinan_cart_v2');
           localStorage.removeItem('po_asinan_cart_time');
-        } catch (e) {}
+        } catch (e) { }
       } catch (e) {
         console.warn('Storage read error:', e);
         products = [...DEFAULT_PRODUCTS];
@@ -560,7 +590,7 @@
       try {
         localStorage.removeItem('po_asinan_cart_v2');
         localStorage.removeItem('po_asinan_cart_time');
-      } catch (e) {}
+      } catch (e) { }
 
       // 2. Kosongkan formulir input pengiriman pembeli
       const nameInput = document.getElementById('buyerName');
@@ -967,8 +997,8 @@
       const orderLines = items.map(i => `${i.quantity}x ${i.name} - ${formatRupiah(i.subtotal)}`).join('\n');
 
       // Format teks struk sesuai spesifikasi PRD + Kode Pesanan
-      const receipt = 
-`Halo ${storeName}, saya ingin memesan:
+      const receipt =
+        `Halo ${storeName}, saya ingin memesan:
 [Kode Pesanan: #${orderId}]
 
 ${orderLines}
@@ -1014,7 +1044,7 @@ Catatan: ${notes || '-'}`;
       if (targetPhone.startsWith('8')) targetPhone = '62' + targetPhone;
 
       const waUrl = `https://wa.me/${targetPhone || DEFAULT_PHONE}?text=${encoded}`;
-      
+
       // 3. Eksekusi URL WhatsApp
       const waWindow = window.open(waUrl, '_blank');
       if (!waWindow || waWindow.closed || typeof waWindow.closed === 'undefined') {
@@ -1069,7 +1099,7 @@ Catatan: ${notes || '-'}`;
             }
           }, 400);
         }
-      } catch (e) {}
+      } catch (e) { }
     }
 
     function updateStoreDisplay() {
@@ -1136,4 +1166,5 @@ Catatan: ${notes || '-'}`;
     });
   </script>
 </body>
+
 </html>

@@ -26,19 +26,22 @@ if %errorlevel% neq 0 (
 
 :: 2. Cek ketersediaan cloudflared.exe
 set "CF_CMD="
-if exist "%~dp0cloudflared.exe" (
+if exist "%LOCALAPPDATA%\cloudflared\cloudflared.exe" (
+    set "CF_CMD=%LOCALAPPDATA%\cloudflared\cloudflared.exe"
+) else if exist "%~dp0cloudflared.exe" (
     set "CF_CMD=%~dp0cloudflared.exe"
 ) else (
     where cloudflared >nul 2>&1
     if not errorlevel 1 set "CF_CMD=cloudflared"
 )
 
-:: Jika belum ada, download otomatis
+:: Jika belum ada, download otomatis ke %LOCALAPPDATA%\cloudflared\
 if "%CF_CMD%"=="" (
     echo [*] Mengunduh cloudflared.exe resmi satu kali saja...
-    curl.exe -L --progress-bar -o "%~dp0cloudflared.exe" "https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-windows-amd64.exe"
-    if exist "%~dp0cloudflared.exe" (
-        set "CF_CMD=%~dp0cloudflared.exe"
+    if not exist "%LOCALAPPDATA%\cloudflared" mkdir "%LOCALAPPDATA%\cloudflared"
+    curl.exe -L --progress-bar -o "%LOCALAPPDATA%\cloudflared\cloudflared.exe" "https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-windows-amd64.exe"
+    if exist "%LOCALAPPDATA%\cloudflared\cloudflared.exe" (
+        set "CF_CMD=%LOCALAPPDATA%\cloudflared\cloudflared.exe"
     ) else (
         echo [X] Gagal mendownload cloudflared.exe. Pastikan koneksi internet aktif.
         pause

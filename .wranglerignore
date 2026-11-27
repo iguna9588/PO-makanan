@@ -1,0 +1,6 @@
+cloudflared.exe
+*.exe
+.git
+.wrangler
+tunnel-token.txt
+*.bat
